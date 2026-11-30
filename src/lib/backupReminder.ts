@@ -1,9 +1,10 @@
+import { storageKey } from '../profiles'
 // Reminds her to back up. The closet lives only on this device, and the only copy elsewhere
 // is a backup file she saves herself, so the app remembers when she last made one.
 import { useSyncExternalStore } from 'react'
 
 /** In localStorage, which the whole address shares with Jose's other apps: hence the long name. */
-export const LAST_BACKUP_KEY = 'marcelas-closet:last-backup'
+export const LAST_BACKUP_KEY = storageKey('last-backup')
 
 /** A backup older than this, with pieces, looks or wears added since, is due. */
 export const BACKUP_DUE_DAYS = 14

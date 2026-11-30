@@ -1,9 +1,10 @@
+import { storageKey } from '../profiles'
 // Her own Spotify playlist (Jose, 2026-11-24): Marce wanted Cali music she picks herself, without
 // putting songs with copyright in the app. The record in the masthead opens her link; the link
 // stays on her device, never in the repo.
 
 /** Where the link is kept. The whole address shares `localStorage`, hence the long name. */
-export const SPOTIFY_KEY = 'marcelas-closet:spotify-link'
+export const SPOTIFY_KEY = storageKey('spotify-link')
 
 const KINDS = ['playlist', 'album', 'artist'] as const
 const ID = /^[A-Za-z0-9]{10,40}$/

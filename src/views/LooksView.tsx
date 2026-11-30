@@ -11,10 +11,12 @@ import { useWornLog } from '../components/WornToast'
 import { hideLook, removeLook, saveLook } from '../db'
 import { suggestOutfits } from '../engine'
 import {
-  dichoOfTheDay,
+  sayingOfTheDay,
   FORMALITY_LABELS,
   joinWithAnd,
   OCCASION_PHRASES,
+  GREETING,
+  GREETING_LANG,
   OWNER_NAME,
   SEASON_LABELS,
   TODAY_LABELS,
@@ -133,21 +135,21 @@ export function LooksView({ items, outfits, wears, onMe, filters, onFilters }: L
   const looks =
     todaysLook && !filtered ? suggested.filter((look) => look.signature !== todaysLook.signature) : suggested
 
-  const dicho = dichoOfTheDay()
+  const saying = sayingOfTheDay()
 
   return (
     <>
       <div className="pt-8 sm:pt-12">
-        <h1 lang="es" className="font-script text-greeting text-accent">
-          Hola, {OWNER_NAME}
+        <h1 lang={GREETING_LANG} className="font-script text-greeting text-accent">
+          {GREETING}, {OWNER_NAME}
         </h1>
         {/* The saying behind a big hibiscus quote mark (Jose, 2026-11-23). */}
-        <figure lang="es" className="relative mt-2 pl-9">
+        <figure lang={GREETING_LANG} className="relative mt-2 pl-9">
           <span aria-hidden="true" className="absolute -top-3 left-0 font-serif text-[4.5rem] leading-none font-semibold text-accent italic">
             “
           </span>
-          <blockquote className="font-serif text-quote italic">{dicho.text}</blockquote>
-          <figcaption className="mt-2 text-eyebrow text-ink/80 uppercase">{dicho.source}</figcaption>
+          <blockquote className="font-serif text-quote italic">{saying.text}</blockquote>
+          <figcaption className="mt-2 text-eyebrow text-ink/80 uppercase">{saying.source}</figcaption>
         </figure>
       </div>
 

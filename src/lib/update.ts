@@ -1,3 +1,4 @@
+import { profile } from '../profiles'
 // Keeps the installed app up to date without reinstalling it. An iPhone keeps a home-screen
 // app paused in memory, so coming back to it shows the old version until it is restarted;
 // the app checks for a newer version itself and reloads.
@@ -22,4 +23,4 @@ export function isNewVersion(current: string | null, latest: string | null): boo
 export const UPDATE_CHECK_MS = 30 * 60 * 1000
 
 /** Remembers which version a reload already went for, so it never reloads in a loop. */
-export const UPDATE_TRIED_KEY = 'closet-update-tried'
+export const UPDATE_TRIED_KEY = profile.storage.updateTriedKey

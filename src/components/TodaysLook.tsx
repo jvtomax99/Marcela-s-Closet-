@@ -1,3 +1,4 @@
+import { storageKey } from '../profiles'
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useMusic } from '../lib/music'
@@ -10,7 +11,7 @@ import { OnYouButton } from './OnYou'
 import { OutfitCollage } from './OutfitCollage'
 
 /** Today's pick, what she passed on and the last day's pick, so the card stays put all day. */
-const MEMORY_KEY = 'marcelas-closet:today'
+const MEMORY_KEY = storageKey('today')
 
 const LONG_DAY = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric' })
 

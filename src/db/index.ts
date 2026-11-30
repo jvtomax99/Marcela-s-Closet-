@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 import { outfitSignature } from '../engine'
 import { newId } from '../lib/id'
+import { profile } from '../profiles'
 import type { ClothingItem, Day, OnMePhoto, Outfit, Wear } from '../types'
 
 /** The closet lives in this browser's own database (IndexedDB), photos included. */
@@ -11,7 +12,7 @@ class ClosetDatabase extends Dexie {
   onMe!: Table<OnMePhoto, string>
 
   constructor() {
-    super('closet')
+    super(profile.storage.database)
     this.version(1).stores({
       items: 'id, category, createdAt',
       outfits: 'id, &signature, status, createdAt',
