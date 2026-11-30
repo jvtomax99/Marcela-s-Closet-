@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GUIDE_LABELS } from '../lib/labels'
 import { APP_VOLUME, setMusicVolume } from '../lib/music'
+import { profile } from '../profiles'
 import { Icon } from './Icon'
 import { Sheet } from './Sheet'
+
+/**
+ * Whether this person's guide exists. Marce's does; Silmara's isn't made yet (Marce's shows
+ * Marce and speaks Spanish), so on her page the play button stays hidden. See SPEC.md.
+ */
+export const GUIDE_READY = profile.guide
 
 /** The narrated guides in `public/guide/` (made with `tools/guide-video/`), Spanish first. */
 const GUIDES = {

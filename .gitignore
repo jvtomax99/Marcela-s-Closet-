@@ -6,8 +6,8 @@ dist
 *.zip
 .env
 .env.*
-# Marce's closet backups hold her photos: never commit them.
-closet-backup-*.json
+# Closet backups hold photos (Marce's closet-backup-*, Silmara's silmara-closet-backup-*): never commit them.
+*closet-backup-*.json
 
 # Guide video work files (narration, recordings, test profiles)
 tools/guide-video/.work/

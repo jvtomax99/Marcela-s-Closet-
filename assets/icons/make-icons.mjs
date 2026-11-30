@@ -1,7 +1,7 @@
 // Draws the app icons (see page() below). Not part of the build; run by hand after `npm install`
-// with the installed Playwright:  node assets/icons/make-icons.mjs
-// Writes public/icon-192.png, icon-512.png, icon-maskable-512.png,
-// apple-touch-icon.png and scripts/closet.ico.
+// with the installed Playwright:  node assets/icons/make-icons.mjs [marce|silmara]
+// Marce (the default) writes public/icon-192.png, icon-512.png, icon-maskable-512.png,
+// apple-touch-icon.png and scripts/closet.ico; Silmara writes the same PNGs in public/silmara/.
 import { createRequire } from 'node:module'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -12,9 +12,15 @@ const root = fileURLToPath(new URL('../../', import.meta.url))
 
 const inter = readFileSync(root + 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2').toString('base64')
 const script = readFileSync(root + 'node_modules/@fontsource/parisienne/files/parisienne-latin-400-normal.woff2').toString('base64')
-// Marce from the intro clip's last frame (AI-made, approved by her for the intro and, on
-// 2026-11-21, for the icon; her own photos are never in the repo).
-const photo = 'data:image/jpeg;base64,' + readFileSync(root + 'assets/icons/cover-photo.jpg').toString('base64')
+// Each person from her intro clip's last frame (AI-made: Marce approved hers on 2026-11-21,
+// Silmara agreed through Jose on 2026-11-30; their own photos are never in the repo).
+const PEOPLE = {
+  marce: { name: 'Marce', photo: 'cover-photo.jpg', out: 'public/', ico: true, paper: '251 243 234', muted: '#6e5a63', accent: '#c2255c', size: 0.2 },
+  silmara: { name: 'Silmara', photo: 'silmara-cover-photo.jpg', out: 'public/silmara/', ico: false, paper: '248 240 227', muted: '#5a6672', accent: '#b8362a', size: 0.17 },
+}
+const who = PEOPLE[process.argv[2] ?? 'marce']
+if (!who) throw new Error('Pick marce or silmara')
+const photo = 'data:image/jpeg;base64,' + readFileSync(root + 'assets/icons/' + who.photo).toString('base64')
 
 // The icon (Jose's pick "C1b", 2026-11-21): a magazine cover. Marce in front of her wardrobe,
 // a cream fade at the top, a small "CLOSET" over "Marce" in the greeting's script, both above
@@ -25,19 +31,19 @@ function page(size, scale) {
   @font-face { font-family: I; src: url(data:font/woff2;base64,${inter}); font-weight: 100 900; }
   @font-face { font-family: P; src: url(data:font/woff2;base64,${script}); }
   html, body { margin: 0; width: ${size}px; height: ${size}px; overflow: hidden; }
-  body { position: relative; background: #fbf3ea url(${photo}) center / cover; }`
+  body { position: relative; background: rgb(${who.paper}) url(${photo}) center / cover; }`
   if (scale === 0)
     return `${head} body { background-size: 230%; background-position: 54% 48%; } </style></head><body></body></html>`
   const u = (n) => n * size
   const top = (1 - scale) * 0.5
   return `${head}
-  .fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(251 243 234 / 0.96) 0,
-    rgb(251 243 234 / 0.7) ${(top + 0.22 * scale) * 100}%, rgb(251 243 234 / 0) ${(top + 0.4 * scale) * 100}%); }
+  .fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(${who.paper} / 0.96) 0,
+    rgb(${who.paper} / 0.7) ${(top + 0.22 * scale) * 100}%, rgb(${who.paper} / 0) ${(top + 0.4 * scale) * 100}%); }
   .k { position: absolute; top: ${u(top + 0.045 * scale)}px; left: 0; right: 0; text-align: center;
-    font: 600 ${u(0.045 * scale)}px/1 I; letter-spacing: 0.35em; padding-left: 0.35em; color: #6e5a63; }
+    font: 600 ${u(0.045 * scale)}px/1 I; letter-spacing: 0.35em; padding-left: 0.35em; color: ${who.muted}; }
   .m { position: absolute; top: ${u(top + 0.075 * scale)}px; left: 0; right: 0; text-align: center;
-    font: 400 ${u(0.2 * scale)}px/1.1 P; color: #c2255c; }
-  </style></head><body><div class="fade"></div><div class="k">CLOSET</div><div class="m">Marce</div></body></html>`
+    font: 400 ${u(who.size * scale)}px/1.1 P; color: ${who.accent}; }
+  </style></head><body><div class="fade"></div><div class="k">CLOSET</div><div class="m">${who.name}</div></body></html>`
 }
 
 // Windows .ico holding PNG images (allowed since Vista)
@@ -65,13 +71,15 @@ async function shot(size, card) {
   return buf
 }
 
-writeFileSync(root + 'public/icon-512.png', await shot(512, 1))
-writeFileSync(root + 'public/icon-192.png', await shot(192, 1))
-writeFileSync(root + 'public/apple-touch-icon.png', await shot(180, 1))
-writeFileSync(root + 'public/icon-maskable-512.png', await shot(512, 0.8))
+writeFileSync(root + who.out + 'icon-512.png', await shot(512, 1))
+writeFileSync(root + who.out + 'icon-192.png', await shot(192, 1))
+writeFileSync(root + who.out + 'apple-touch-icon.png', await shot(180, 1))
+writeFileSync(root + who.out + 'icon-maskable-512.png', await shot(512, 0.8))
+if (who.ico) {
 const icoSizes = [16, 32, 48, 256]
 const icoPngs = []
 for (const size of icoSizes) icoPngs.push({ size, buf: await shot(size, size <= 48 ? 0 : 1) })
 writeFileSync(root + 'scripts/closet.ico', ico(icoPngs))
+}
 await browser.close()
 console.log('icons written')
