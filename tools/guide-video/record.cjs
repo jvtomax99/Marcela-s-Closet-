@@ -100,7 +100,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
   const day = (offset) => { const d = new Date(Date.now() - offset * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
   let ctx = await chromium.launchPersistentContext(profile, { viewport: { width: 390, height: 844 } })
   let page = ctx.pages()[0] ?? (await ctx.newPage())
-  await page.goto(BASE + '?intro=0#/closet')
+  await page.goto(BASE + '?who=marce&intro=0#/closet')
   const now = Date.now()
   const items = []
   for (const [id, name, category, kind, colors, hex, formality, seasons, favorite] of CLOSET) {
