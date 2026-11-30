@@ -111,7 +111,7 @@ push (`SPEC.md`, "Two people, one app"). Her separate repo
 
 ## Commands
 
-- `npm install`, then `npm test` (132 tests), `npm run typecheck`,
+- `npm install`, then `npm test` (133 tests), `npm run typecheck`,
   `npm run build` (into `dist/`).
 - `npm run dev` for working, `npm run preview` (port 4173) to see the built
   app; offline support only runs in `preview`.

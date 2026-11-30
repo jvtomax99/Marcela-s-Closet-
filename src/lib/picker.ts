@@ -36,14 +36,15 @@ export function decide(facts: PickerFacts): PickerDecision {
   if (who === 'marce') return { kind: 'app', remember: 'marce' }
   // Marce's home-screen app never asks: it was added as hers.
   if (facts.standalone) return { kind: 'app' }
+  // Her closet is already here: this is Marce's browser, so it opens as hers even after a
+  // pick of Silmara by mistake.
+  if (facts.marceHere) return { kind: 'app', remember: 'marce' }
   if (facts.saved === 'silmara') return { kind: 'go', to: SILMARA_PAGE }
   if (facts.saved === 'marce') return { kind: 'app' }
-  // Her closet is already here: this is Marce's browser, so never ask.
-  if (facts.marceHere) return { kind: 'app', remember: 'marce' }
   return { kind: 'pick' }
 }
 
 /** Whether this browser holds anything of Marce's: her database, or one of her settings. */
 export function hasMarceSettings(keys: string[]): boolean {
-  return keys.some((key) => key.startsWith('marcelas-closet:') || key === 'closet-update-tried')
+  return keys.some((key) => key.startsWith('marcelas-closet:'))
 }

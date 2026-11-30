@@ -17,6 +17,10 @@ describe('whose closet is this', () => {
     expect(decide({ ...fresh, standalone: true, saved: 'silmara' })).toEqual({ kind: 'app' })
   })
 
+  it("opens as Marce in her browser even after Silmara was picked there by mistake", () => {
+    expect(decide({ ...fresh, saved: 'silmara', marceHere: true })).toEqual({ kind: 'app', remember: 'marce' })
+  })
+
   it('remembers the pick', () => {
     expect(decide({ ...fresh, saved: 'silmara' })).toEqual({ kind: 'go', to: SILMARA_PAGE })
     expect(decide({ ...fresh, saved: 'marce' })).toEqual({ kind: 'app' })
@@ -33,7 +37,6 @@ describe('whose closet is this', () => {
 
   it("spots Marce's settings by their names, and only hers", () => {
     expect(hasMarceSettings(['marcelas-closet:last-backup'])).toBe(true)
-    expect(hasMarceSettings(['closet-update-tried'])).toBe(true)
     expect(hasMarceSettings(['silmaras-closet:today', 'closet-picker:choice', 'other-site'])).toBe(false)
   })
 })

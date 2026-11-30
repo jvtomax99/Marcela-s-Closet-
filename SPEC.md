@@ -612,7 +612,7 @@ Runway, music with ElevenLabs (`CREDITS.md`).
     photos saves and restores.
 - [ ] Two people, one app: Silmara's profile and the picker (Jose
   approved the plan, 2026-11-30).
-  - [x] Built and checked: 132 tests, typecheck and build pass; a closet
+  - [x] Built and checked: 133 tests, typecheck and build pass; a closet
     made in the live version (14 pieces, a Spotify link) opened in the new
     build untouched, with no picker and "Hola, Marce"; a fresh browser got
     the picker, and asking about Marce's closet didn't create one;
@@ -621,6 +621,12 @@ Runway, music with ElevenLabs (`CREDITS.md`).
     main address then went straight to her page; her page opened offline
     as hers; screenshots at 390 px light and dark and 1440 px; no console
     errors.
+  - [x] A reviewer who hadn't seen the work caught: Silmara's address
+    typed without its last slash failed once the offline helper was in
+    (now it goes to `silmara/`, online and offline, checked); a wrong tap
+    on the picker stuck, even in a browser holding Marce's closet (now
+    kept only on "Open my closet", and Marce's closet wins); one check for
+    Marce's settings could never fire. Fixed, with tests.
   - [ ] Live, and Marce's app still opens her closet.
   - [ ] Silmara added it to her iPhone home screen with her own icon.
 - [ ] Phase next: to decide with Jose.

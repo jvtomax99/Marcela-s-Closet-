@@ -31,6 +31,14 @@ async function dropOldSongs() {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return
+  // Silmara's address typed without its last slash: send her to `silmara/` (online or not), so
+  // her page's relative paths find her own files, icon included. Pages would redirect too, but
+  // a page load answered with a followed redirect fails.
+  const url = new URL(request.url)
+  if (request.mode === 'navigate' && url.pathname === `${new URL(SCOPE).pathname}silmara`) {
+    event.respondWith(Response.redirect(`${SCOPE}silmara/${url.search}`, 302))
+    return
+  }
   // The video guide (guide/) streams from the internet and is never kept in the offline copy:
   // about 9 MB she doesn't need on the phone, and iPhone asks for videos in pieces anyway.
   if (new URL(request.url).pathname.startsWith(`${new URL(SCOPE).pathname}guide/`)) return

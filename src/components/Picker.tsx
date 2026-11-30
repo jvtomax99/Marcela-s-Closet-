@@ -19,26 +19,18 @@ const EASE = [0.22, 1, 0.36, 1] as const
 export function Picker({ onMarce }: { onMarce: () => void }) {
   const [picked, setPicked] = useState<ProfileId | null>(null)
 
-  const pick = (id: ProfileId) => {
+  const pick = (id: ProfileId) => setPicked(id)
+  // Kept only once she opens it, so a wrong tap followed by "Not you?" leaves nothing behind.
+  const open = () => {
     try {
-      localStorage.setItem(PICK_KEY, id)
+      if (picked) localStorage.setItem(PICK_KEY, picked)
     } catch {
       // Private browsing: she'll be asked again next time, nothing else changes.
     }
-    setPicked(id)
-  }
-  const open = () => {
     if (picked === 'silmara') window.location.replace(SILMARA_PAGE)
     else onMarce()
   }
-  const back = () => {
-    try {
-      localStorage.removeItem(PICK_KEY)
-    } catch {
-      // Nothing was kept.
-    }
-    setPicked(null)
-  }
+  const back = () => setPicked(null)
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-3xl flex-col items-center justify-center px-4 py-12 text-center sm:px-8">

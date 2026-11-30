@@ -211,7 +211,8 @@ analytics.
   answer within 4 s (one bar of signal), the saved copy answers (the
   download carries on and updates the copy), and a page load falls back to
   its person's saved page (`silmara/` for hers, the folder page for
-  Marce's, `homePageFor`). With no saved copy it keeps waiting. The built
+  Marce's, `homePageFor`). Silmara's address without its last slash
+  (`…/silmara`) is sent to `silmara/` first, so her relative paths work. With no saved copy it keeps waiting. The built
   `assets/` files get a new name per version, so they come straight from
   the copy when it has them, and from the internet only the first time.
   A page is saved only after every `assets/` file it names is saved, so a
