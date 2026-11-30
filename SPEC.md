@@ -1,4 +1,4 @@
-# SPEC: Marcela's Closet
+# SPEC: Closet (Marce's and Silmara's)
 
 Drafted on 2026-11-20 from the app's zip (`Closet App/`: its CLAUDE.md,
 AGENTS.md, HANDOFF.md and code). Gaps marked TO FILL for Jose.
@@ -25,13 +25,60 @@ Live: https://jvtomax99.github.io/Marcela-s-Closet-/ (GitHub Pages, from
   Spanish; the app is in English for now. She uses it mostly on her iPhone
   and also on her Windows PC. She is not a developer and built the first
   version with an AI assistant on her PC.
-- Jose builds and runs it for her from here.
+- **Silmara** (since 2026-11-30), the second user. Brazilian; lives in
+  the northern hemisphere. Gets the same app with her own Brazilian look,
+  intro, icon and closet. TO FILL: what she likes to be called (the
+  greeting says "Oi, Silmara"), whether she'd like the app in Portuguese,
+  where in Brazil she's from (her look is Rio's).
+- Jose builds and runs it for them from here.
 - Jose alone approves plans, the look and the app's wording (Jose,
   2026-11-20).
 - Marce no longer changes the app herself on her PC: her ideas come to
   Jose, and only his sessions write to this repo (Jose, 2026-11-20).
 
-## Features (all built and live)
+## Features (live for Marce; the first two wait for Jose's push)
+
+### Two people, one app (Jose, 2026-11-30; plan approved the same day)
+One repo and one app for Marce and Silmara. Each has her own page: Marce
+the main address (unchanged), Silmara `…/Marcela-s-Closet-/silmara/`.
+Each page carries her own icon, home-screen name, colors, intro, greeting,
+sayings and closet, so whatever she adds to her home screen shows her
+face. A new visitor at the main address sees "Whose closet is this?" with
+the two app covers; after a pick, "Hi, Silmara" says to tap Share, then
+Add to Home Screen, and "Open my closet" opens her page. The pick is kept,
+so the main address goes straight to her page after that. `?who=silmara`
+or `?who=marce` in a link picks for her. Marce never sees the picker: her
+browser already holds her closet, and a home-screen app never asks. The
+closets are separate databases; each person's backup is turned down by
+the other's app. Silmara's video guide isn't made, so her page hides the
+play button.
+Compared with Netflix and Disney+ ("Who's watching?" on every launch, one
+icon for everyone), iPhone apps with alternate icons (native apps only)
+and Instagram-style account switchers (one shared app): here the pick
+happens once, before installing, each home-screen app keeps its own face
+and name, and the closets never share storage.
+- Done when: Marce's iPhone app updates with nothing lost and no picker;
+  Silmara opens her link on her iPhone, adds it to her home screen, and
+  sees her own icon, her Rio intro, "Oi, Silmara" and an empty closet;
+  a fresh browser at the main address shows the picker once.
+- Not in v1: switching person inside an installed app; adding a person
+  from inside the app (Jose asks: a profile and her pictures); a picker on
+  every launch; Silmara's video guide; the app in Portuguese.
+- Weak spot: someone who adds the main address to her home screen before
+  picking gets Marce's icon for good (iPhone keeps it). Hence the direct
+  link for Silmara and the "Add to Home Screen" line after the pick.
+
+### Silmara's look: "Bossa carioca" (Jose's pick, 2026-11-30)
+Ipanema sand paper, deep-sea navy ink, a sunset red-coral accent (her red
+dress), sunset gold and palm green, a sunset glow, Copacabana's promenade
+waves as her masthead's rule and faint on the night-sea tab bar. Her
+intro: a sunny Rio apartment, the wardrobe opens and she steps out in a
+red dress and black blazer, arms open, with a 12 s bossa nova piece; her
+icon is cut from its last frame. Made with Runway from two of her photos
+with her consent through Jose (photos not in the repo; Runway may train on
+uploads) and Eleven Music. Values in `DESIGN.md`.
+- Done when: every screen on her page looks right at 390 px and 1440 px,
+  light and dark, and Jose likes it.
 
 ### Closet (catalog)
 Add a piece with a photo and its details: category (top, bottom, dress,
@@ -563,4 +610,17 @@ Runway, music with ElevenLabs (`CREDITS.md`).
     Today's look can move today's pick (intended).
   - [ ] On her iPhone: the Done when above, and a backup with her real
     photos saves and restores.
+- [ ] Two people, one app: Silmara's profile and the picker (Jose
+  approved the plan, 2026-11-30).
+  - [x] Built and checked: 132 tests, typecheck and build pass; a closet
+    made in the live version (14 pieces, a Spotify link) opened in the new
+    build untouched, with no picker and "Hola, Marce"; a fresh browser got
+    the picker, and asking about Marce's closet didn't create one;
+    "Silmara" opened `silmara/` with her icon and manifest in the page,
+    "Oi, Silmara", her own database, and turned down Marce's backup; the
+    main address then went straight to her page; her page opened offline
+    as hers; screenshots at 390 px light and dark and 1440 px; no console
+    errors.
+  - [ ] Live, and Marce's app still opens her closet.
+  - [ ] Silmara added it to her iPhone home screen with her own icon.
 - [ ] Phase next: to decide with Jose.

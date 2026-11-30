@@ -1,4 +1,4 @@
-# DESIGN.md: Marcela's Closet
+# DESIGN.md: Closet (Marce's and Silmara's)
 
 The look of the app, first written down from the zip's code on 2026-11-20,
 then restyled the same day as "Salsa caleña" (Jose's pick of two mockups):
@@ -320,3 +320,75 @@ the words smaller toward the middle so Android's circle keeps them. At
 closer. The browser tab icon in `index.html` stays the small "C".
 The icon links carry `?v=2` (`index.html`, the manifest): Safari keeps
 home-screen icons in its own cache, so a new icon needs a new number.
+
+## Silmara's page: "Bossa carioca" (Jose's pick, 2026-11-30)
+
+Everything above is Marce's and the default. Silmara's page
+(`silmara/index.html`, `<html data-profile="silmara">`) overrides only
+these values, in `:root[data-profile='silmara']` in `src/index.css` (and
+its dark-mode twin); layout, type, motion and the "Record shop" details
+stay shared. The idea: a Rio de Janeiro lookbook. Ipanema sand paper,
+deep-sea navy ink, one sunset red-coral accent (the red of her dress in
+her intro), sunset gold and palm green as small marks, a sunset glow
+behind the page. No flags, football green-and-yellow, feathers or parrots.
+Dark mode is the sea at night.
+
+| Name | Light | Dark | Used for |
+|---|---|---|---|
+| `--canvas` | `#f8f0e3` (Ipanema sand) | `#0f1a24` | page background |
+| `--surface` | `#ffffff` | `#182634` | cards, chips (sheets use `--canvas`) |
+| `--sand` | `#efe2cf` | `#1f2f3e` | quiet fills behind photos |
+| `--board` | `#f3e6d3` | `#1a2a38` | the moodboard behind a look |
+| `--ink` | `#14283b` (deep sea) | `#f4ece0` | text (navy, never black); 13.3:1 on canvas |
+| `--muted` | `#5a6672` | `#a9b4be` | secondary text, eyebrows (5.2:1 on canvas) |
+| `--line` | `#e7dac7` | `#2a3a4a` | hairlines, chip borders |
+| `--accent` | `#b8362a` (sunset red-coral) | `#ff8a6b` | the one strong color: the greeting, look numbers, Saved, focus ring, selection (5.2:1 on canvas, 5.8:1 under white; dark 7.6:1) |
+| `--on-accent` | `#ffffff` | `#0f1a24` | text on the accent |
+| `--mango` | `#f0b03a` (sunset gold) | `#f6c255` | icon blobs and small marks only (Closet, Wore it, the key's light) |
+| `--palm` | `#1b6e52` | `#4cc49a` | icon blobs only (Lookbook, pins) |
+| `--mat` | `#fffdf8` | `#f4ece0` | the white border of each photo print |
+| `--icon-line` | `#14283b` | `#f4ece0` | the sticker icons' outline |
+| `--vinyl` | `#14283b` | `#08111a` | the record's body |
+| `--photo-fill` | `#efe2cf` | the same (it becomes part of the stored photo) | behind a photo framed wider than itself |
+| `--frame-dim` | `rgb(8 18 28 / 0.62)` | the same | Frame it: the photo outside the frame |
+| `--accent-soft` | `#fce6de` | `#3d2420` | behind a chosen chip ("Saved"); the accent on it is 4.9:1 |
+| `--glass` | white at 72% | `#182634` at 72% | the "On the board" pill, over a blur |
+| `--key-face`, `--key-edge` | `#ffffff` to `#f5ecdf`, `#e3d5c1` | `#22344a` to `#182634`, `#2f4459` | the hi-fi key (every light pill button) |
+| `--key-ink-face`, `--key-ink-edge` | `#243a50` to `#12202e`, `#0c1722` | `#fffaf2` to `#ebe0cf`, `#f4ece0` | the dark key (Wore it on Today's look, Back up now, Add a piece, Save on the form, Open with sound) |
+| `--deck` | `#1f3549` to `#0f1c29` | `#18293a` to `#08111a` | the tab bar, the night sea in both modes |
+| `--on-deck` | `#f8f0e3` | `#f8f0e3` | words and icon outlines on the deck |
+| `--waves` | navy `#14283b` waves | sand `#f4ece0` waves | Copacabana's waves: the band under the masthead |
+| `--waves-deck` | sand waves at 7% | the same | the same waves, faint on the deck |
+
+- Shadows, keys and the deck take a navy tint instead of plum; `--mesh`
+  is a sunset, coral top left and gold top right.
+- **Waves:** Copacabana's promenade as her masthead's rule: a 12 px band
+  (`.waves`, `--waves`, a 40 by 12 px wave tile, 3 px stroke, at 90%)
+  under "Closet" in place of the hairline (`Navigation`, only on her
+  page); the same waves faint (7%) across the tab bar (`--waves-deck`,
+  `none` for Marce).
+- Her greeting and saying carry `lang="pt-BR"`.
+- **Intro:** `public/silmara/intro/`: a sunny Rio apartment at golden hour,
+  a cream wardrobe, the sea and a granite mountain in the window, a
+  monstera, a Copacabana wave rug; the doors open, a warm flash of
+  sunlight, and she steps out in a red dress and black blazer, arms open.
+- **Icon:** the layout of Marce's, over `assets/icons/silmara-cover-photo.jpg`
+  (cut from her clip's last frame), "Silmara" in Parisienne at 17% of the
+  icon (a little smaller than "Marce" for the longer name), a sand fade;
+  `node assets/icons/make-icons.mjs silmara` writes `public/silmara/`. No
+  Windows `.ico`. Her tab icon is the italic "C" in her accent on her board
+  color.
+
+## Picker: "Whose closet is this?" (`src/components/Picker.tsx`, 2026-11-30)
+
+Only on the main page, so in Marce's palette. Centered on the paper page:
+"Closet" as an eyebrow between two short accent rules, "Whose closet is
+this?" in `text-headline` light italic serif, a muted italic serif line,
+then the two app covers as photo prints (`--mat` border 4%, `shadow-print`,
+tilted -2.5 and 2 degrees, straightening on hover), side by side even on
+phones, each with her name in the script at 2 rem in the accent. After a
+pick: her cover alone (160 px, 192 from `sm`), "Hi, Silmara" in
+`text-greeting` script, the Add to Home Screen line in small muted sans,
+"Open my closet" as the dark key and "Not you? Go back" as a muted eyebrow
+link. Fade and rise 0.5 s, the app's ease. No new values.
+

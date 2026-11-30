@@ -1,21 +1,23 @@
-# CLAUDE.md: Marcela's Closet
+# CLAUDE.md: Closet (Marce's and Silmara's)
 
 **Closet**, "Outfits from the clothes you already own." A phone-first
 installable web app that suggests outfits using only the pieces in Marce's
 own closet, styled like a fashion magazine lookbook. Jose builds and runs it
-for Marce (Marcela), who is the real user.
+for Marce (Marcela), its first user, and since 2026-11-30 for Silmara too:
+one app, two people, each with her own page, look, intro, icon and closet
+(`src/profiles/`). The main page is Marce's; Silmara's is `silmara/`.
 
 Read first: `SPEC.md` (what, who, phases and what's next; gaps marked TO
 FILL for Jose), `docs/ARCHITECTURE.md` (map of files and how data moves),
 `DESIGN.md` (look). The rules shared by all of Jose's projects are in
 `.claude/rules/general.md`; where this file differs, this file wins.
 
-## Status (2026-11-20)
+## Status (2026-11-30)
 
-The app's code is in (from Marce's zip, built on her Windows PC) and set
-live on GitHub Pages. Phase 1 is done: Marce moved her closet to the
-iPhone home-screen app with Back up and Restore. Next phase: to pick with
-Jose (`SPEC.md`, Later).
+Live for Marce on GitHub Pages since 2026-11-20. Silmara's profile and the
+"Whose closet is this?" picker are built on the branch and wait for Jose's
+push (`SPEC.md`, "Two people, one app"). Her separate repo
+(`jvtomax99/Silmara-Closet-`) is no longer used.
 
 ## Rules for this repo
 
@@ -32,9 +34,22 @@ Jose (`SPEC.md`, Later).
   first; an AI styling layer may come later, only on top of the rules,
   never instead of them.
 - **Data types live once,** in `src/types/index.ts`.
+- **Two people, one app** (Jose, 2026-11-30). Each person is a profile
+  (`src/profiles/marce.ts`, `silmara.ts`): name, greeting, sayings, guide,
+  and her storage names. Each has her own page (`index.html` for Marce,
+  `silmara/index.html` with `data-profile="silmara"`) carrying her icon,
+  name and colors, because iPhone keeps the icon and name from the moment
+  she adds the app and never changes them. Her files sit beside her page
+  (`public/silmara/`), her colors in `:root[data-profile='silmara']` in
+  `src/index.css`. The picker (`src/lib/picker.ts`, `Picker.tsx`) asks only
+  a new visitor at the main page, once; Marce's browser and any home-screen
+  app never see it. **Marce's names never change** (database `closet`,
+  backup `app: 'closet'`, `marcelas-closet:` keys, `closet-update-tried`),
+  and no two people may share one: the whole address shares one storage.
+  Tests in `src/profiles/profiles.test.ts` pin both.
 - **The closet never leaves her device.** Pieces, photos and looks are in
   the browser's own database (IndexedDB, through Dexie, database name
-  `closet`). No accounts, no server, no analytics. Any change to what is
+  `closet` for Marce, `silmara-closet` for Silmara). No accounts, no server, no analytics. Any change to what is
   stored must still open her existing closet (a new Dexie `version()` with
   an upgrade, never an edit to version 1) and still restore old backup
   files (`src/db/backup.ts`, backup `version: 1`).
@@ -43,7 +58,8 @@ Jose (`SPEC.md`, Later).
   a new address, or changing the hosting, gives her an empty app there:
   warn Jose first, and plan the Back up / Restore step with her.
 - **Music.** The app's only sound is the intro's 12 s piece
-  (`public/intro/`), once, from a tap. Her songs are her own Spotify
+  (`public/intro/` for Marce, a bossa nova piece in `public/silmara/intro/`
+  for Silmara), once, from a tap. Her songs are her own Spotify
   playlist: the masthead's record opens the link she pasted
   (`src/lib/spotify.ts`, kept in `localStorage`, never in the repo).
   The four Eleven Music songs left on 2026-11-24 (Marce: they didn't
@@ -51,12 +67,15 @@ Jose (`SPEC.md`, Later).
 - **Offline worker.** `public/sw.js` keeps a copy of the app (internet
   first, the copy when there's none or after 4 s on a weak signal; the
   versioned `assets/` files straight from the copy) in the cache
-  `closet-app:/Marcela-s-Closet-/`. It never holds the closet itself.
+  `closet-app:/Marcela-s-Closet-/`, one helper for both pages (a page
+  without a saved copy falls back to its own person's page). It never
+  holds the closet itself.
 - **Video guide.** `public/guide/` holds the narrated "How it works"
   guides (Spanish first, under 5 MB each), played from the play button in
   the masthead. When a screen they show changes, re-make them with
   `tools/guide-video/` (its README). They stream: the offline worker skips
-  `guide/`.
+  `guide/`. They are Marce's; Silmara's isn't made yet, so her page hides
+  the button (`guide: false` in her profile).
 - **Updates itself.** `src/components/UpdateBar.tsx` spots a new published
   version and reloads (or asks while a form is open). Never tell anyone to
   delete and re-add the home-screen app to update it: on iPhone that
@@ -66,7 +85,10 @@ Jose (`SPEC.md`, Later).
   anything personal of hers. One exception: the intro's AI-made scenes
   of her (`public/intro/`), which Marce approved on 2026-11-20, and the
   app icon made from the clip's last frame (`assets/icons/cover-photo.jpg`
-  and the icons in `public/`), approved 2026-11-21; the video guides in
+  and the icons in `public/`), approved 2026-11-21; the same for Silmara
+  (`public/silmara/`, `assets/icons/silmara-cover-photo.jpg`), made from two
+  of her photos with her consent through Jose, 2026-11-30 (her photos are
+  never in the repo); the video guides in
   `public/guide/` show only those, plus a closet drawn in code; her
   original photos still never go in. Paid raw files
   (fonts, models) can't be committed either (`docs/assets.md`, section 9).
@@ -76,8 +98,9 @@ Jose (`SPEC.md`, Later).
   in the same commit.
 - **Words in the app** are in English for now; Spanish comes later
   (`src/lib/labels.ts` and the components hold all of it). The greeting
-  "Hola, Marce" and the daily Cali sayings (`DICHOS` in `labels.ts`) are
-  Spanish on purpose (Jose, 2026-11-20). Don't hard-code
+  "Hola, Marce" and the daily Cali sayings are Spanish, "Oi, Silmara" and
+  the Brazilian ditados Portuguese, on purpose (Jose, 2026-11-20 and
+  2026-11-30); they live in each profile. Don't hard-code
   new text where a later dictionary can't reach it.
 - **Windows extras.** `scripts/` (desktop shortcut) and
   `.claude/launch.json` (`npm.cmd`) are for Marce's PC. They don't run in a
@@ -88,7 +111,7 @@ Jose (`SPEC.md`, Later).
 
 ## Commands
 
-- `npm install`, then `npm test` (120 tests), `npm run typecheck`,
+- `npm install`, then `npm test` (132 tests), `npm run typecheck`,
   `npm run build` (into `dist/`).
 - `npm run dev` for working, `npm run preview` (port 4173) to see the built
   app; offline support only runs in `preview`.
@@ -101,7 +124,8 @@ Jose (`SPEC.md`, Later).
 - **Preview.** Build, serve `dist/` from a parent folder as
   `/Marcela-s-Closet-/` (as Pages does), and send Playwright screenshots at 390 px, then 1440 px, plus a "try this" list. The app
   starts empty: add a top, a bottom and shoes with photos (stand-in
-  pictures made for the test, never hers) to see looks. Restoring a made-up backup file through the Restore
+  pictures made for the test, never hers) to see looks. A fresh browser
+  gets the picker first: open `?who=marce` (or `silmara/`) to skip it. Restoring a made-up backup file through the Restore
   button is the quick way.
 - **Hosting: GitHub Pages** (Jose, 2026-11-20), at
   `https://jvtomax99.github.io/Marcela-s-Closet-/` (the path is
@@ -121,7 +145,8 @@ Jose (`SPEC.md`, Later).
   `jvtomax99.github.io`, so they share storage with her closet. The worker
   only ever opens, matches or deletes its own cache (named with the
   `/Marcela-s-Closet-/` path), never another app's, and its fallback page
-  is the app's own folder, not `/`. Never rename the database `closet`.
+  is the person's own page, never `/`. Never rename the database `closet`
+  (or `silmara-closet`).
   Clearing that site's data in Safari would wipe her closet too: remind
   her to keep a recent backup.
 - **Going live.** Into `main` by pull request, phone notification that it
