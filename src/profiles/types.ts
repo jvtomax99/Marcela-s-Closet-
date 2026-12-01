@@ -6,6 +6,9 @@ export interface Saying {
   source: string
 }
 
+/** The languages a video guide can be in: `guia-es.mp4`, `guide-en.mp4`. */
+export type GuideLanguage = 'es' | 'en'
+
 export interface Profile {
   id: ProfileId
   /** The name in the greeting and on the intro ("Marce", "Silmara"). */
@@ -16,8 +19,11 @@ export interface Profile {
   lang: string
   /** One a day, under the greeting. Real local sayings, not song lyrics. */
   sayings: Saying[]
-  /** Whether her "How it works" video guide exists in `guide/` beside her page. */
-  guide: boolean
+  /**
+   * Her "How it works" video guides in `guide/` beside her page, by language, the first one
+   * playing first. Empty: no guide yet, and the play button hides.
+   */
+  guides: GuideLanguage[]
   /** From her page to the app's main folder, where the offline helper lives. */
   root: string
   /**

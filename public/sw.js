@@ -39,9 +39,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(Response.redirect(`${SCOPE}silmara/${url.search}`, 302))
     return
   }
-  // The video guide (guide/) streams from the internet and is never kept in the offline copy:
-  // about 9 MB she doesn't need on the phone, and iPhone asks for videos in pieces anyway.
-  if (new URL(request.url).pathname.startsWith(`${new URL(SCOPE).pathname}guide/`)) return
+  // The video guides (Marce's guide/, Silmara's silmara/guide/) stream from the internet and are
+  // never kept in the offline copy: megabytes she doesn't need on the phone, and iPhone asks for
+  // videos in pieces anyway.
+  const scopePath = new URL(SCOPE).pathname
+  if (/^(silmara\/)?guide\//.test(url.pathname.slice(scopePath.length))) return
 
   // The built files (assets/) get a new name with every version, so a saved copy is never
   // out of date: it answers at once, and only a file not saved yet goes to the internet.

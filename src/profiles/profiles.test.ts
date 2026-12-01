@@ -51,4 +51,17 @@ describe('profiles', () => {
     expect(manifest.start_url).toBe('./')
     expect(manifest.scope).toBe('./')
   })
+  it('has every guide a person lists, beside her page', () => {
+    expect(PROFILES.marce.guides).toEqual(['es', 'en'])
+    expect(PROFILES.silmara.guides).toEqual(['en'])
+    // Only the names are listed (not loaded): each person's guide/ folder under public/.
+    const files = Object.keys(import.meta.glob(['/public/guide/*', '/public/*/guide/*']))
+    for (const person of Object.values(PROFILES)) {
+      const folder = `/public/${person.id === 'marce' ? '' : `${person.id}/`}guide`
+      for (const language of person.guides) {
+        expect(files).toContain(`${folder}/${language === 'es' ? 'guia-es' : 'guide-en'}.mp4`)
+        expect(files).toContain(`${folder}/poster-${language}.webp`)
+      }
+    }
+  })
 })
