@@ -12,12 +12,14 @@ FILL for Jose), `docs/ARCHITECTURE.md` (map of files and how data moves),
 `DESIGN.md` (look). The rules shared by all of Jose's projects are in
 `.claude/rules/general.md`; where this file differs, this file wins.
 
-## Status (2026-11-30)
+## Status (2026-12-01)
 
-Live for Marce on GitHub Pages since 2026-11-20. Silmara's profile and the
-"Whose closet is this?" picker are built on the branch and wait for Jose's
-push (`SPEC.md`, "Two people, one app"). Her separate repo
-(`jvtomax99/Silmara-Closet-`) is no longer used.
+Live on GitHub Pages: Marce's page since 2026-11-20, Silmara's page
+(`silmara/`) and the "Whose closet is this?" picker since PR #15
+(2026-12-01). Waiting on Jose: Marce's iPhone app still opens her closet,
+and Silmara's home-screen icon shows her face (`SPEC.md`, "Two people,
+one app"). Her separate repo (`jvtomax99/Silmara-Closet-`) is no longer
+used.
 
 ## Rules for this repo
 
