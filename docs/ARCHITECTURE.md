@@ -18,7 +18,8 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
   - `guide/`: the "How it works" video guides, `guia-es.mp4` and
     `guide-en.mp4` (each under 5 MB, narrated, captions in the picture) and
     their first frames `poster-es.webp`, `poster-en.webp`. Made with
-    `tools/guide-video/`.
+    `tools/guide-video/`. Silmara's is in `silmara/guide/` (`guide-en.mp4`
+    and `poster-en.webp`, English only).
   - `intro/`: the intro's waiting picture (`closed.webp`, the clip's
     first frame), the doors-open clip (`open.mp4`, 4 s, H.264, no sound)
     and the music (`music.m4a` for Safari, `music.webm`, 12 s).
@@ -35,7 +36,8 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
   waiting picture and bossa nova music), icons and `manifest.webmanifest`.
   The app's relative paths (`intro/…`, `./`) find hers from her page.
 - `src/profiles/`: who each page is for. `marce.ts`, `silmara.ts`
-  (name, greeting and its language, sayings, guide or not, `root`, and the
+  (name, greeting and its language, sayings, `guides` (her guide's
+  languages, first plays first; none hides the play button), `root`, and the
   storage names), `index.ts` (`profile`, read once from `<html
   data-profile>` before anything opens the database; `storageKey`),
   `profiles.test.ts` (Marce's names pinned, Silmara's apart, each backup
@@ -85,7 +87,7 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
   Pieces tab), `Sheet`, `Navigation`, `Chips`,
   `ColorPicker`, `StarRating`, `PageHeader`, `EmptyState`,
   `BackupControls` (also `backUpCloset`, shared with the reminder), `BackupReminder` (the "No backup yet" note at the top of the Closet, and on Looks under Today's look), `Icon` (the sticker icons and five line icons), `WornToast` (logs a look as worn, with the
-  change-day and undo bar), `Intro` (the wardrobe intro screen), `MusicButton` (pause / play for the music during the intro), `MusicPlayer` (the record in the masthead with its "Your music" card: paste her Spotify link once, then "Listen on Spotify"), `TrackLabel` (a look's number on a round record label), `GuideButton` (the play button in the masthead, shown twice for phones and laptops, and `GuideSheet`, the one "How it works" sheet with the video and the Español / English switch, rendered once by `Navigation`), `UpdateBar` (checks for a new
+  change-day and undo bar), `Intro` (the wardrobe intro screen), `MusicButton` (pause / play for the music during the intro), `MusicPlayer` (the record in the masthead with its "Your music" card: paste her Spotify link once, then "Listen on Spotify"), `TrackLabel` (a look's number on a round record label), `GuideButton` (the play button in the masthead, shown twice for phones and laptops, and `GuideSheet`, the one "How it works" sheet with the video and, when the person has more than one language, the switch (Marce: Español / English), rendered once by `Navigation`), `UpdateBar` (checks for a new
   version and reloads, or offers Update while a form is open).
 - `src/views/`: the three pages: `ClosetView`, `LooksView`,
   `LookbookView`.
@@ -93,7 +95,9 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
   on every pull request) and `pages.yml` (the same, then publishes `dist/`
   to GitHub Pages on every push to `main`).
 - `tools/guide-video/`: how the video guides are made (not part of the
-  app or the build): the bilingual script, the recorder, the illustrated
+  app or the build): the scripts (`script.json` Marce's in Spanish and
+  English, `script-silmara.json` Silmara's in English), the recorder and mixer
+  (both take a person: `marce` or `silmara`), the illustrated
   install step, the mixer and a server for `dist/`. See its README. Work
   files go in `tools/guide-video/.work/` (ignored by git).
 - `scripts/`: Windows only, Marce's PC: `open-closet.ps1` (starts the app
@@ -218,7 +222,7 @@ analytics.
   A page is saved only after every `assets/` file it names is saved, so a
   new version that arrives late on a weak signal can't leave a page
   without its scripts (the next open with no signal would be blank). It
-  leaves the video guides (`guide/`) to the internet, never saving them.
+  leaves the video guides (`guide/`, `silmara/guide/`) to the internet, never saving them.
   It never deletes a whole cache, its own or another app's, on the
   shared `jvtomax99.github.io` address; the one thing it removes is the
   old `music/` songs from its own cache, when a new worker starts

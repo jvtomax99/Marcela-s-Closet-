@@ -78,8 +78,9 @@ used.
   guides (Spanish first, under 5 MB each), played from the play button in
   the masthead. When a screen they show changes, re-make them with
   `tools/guide-video/` (its README). They stream: the offline worker skips
-  `guide/`. They are Marce's; Silmara's isn't made yet, so her page hides
-  the button (`guide: false` in her profile).
+  `guide/`. Silmara's is in `public/silmara/guide/`, English only, read by
+  Dani (a Brazilian ElevenLabs voice); each profile's `guides` lists her
+  languages. The tools take a person (`record.cjs en silmara`).
 - **Updates itself.** `src/components/UpdateBar.tsx` spots a new published
   version and reloads (or asks while a form is open). Never tell anyone to
   delete and re-add the home-screen app to update it: on iPhone that
@@ -115,7 +116,7 @@ used.
 
 ## Commands
 
-- `npm install`, then `npm test` (133 tests), `npm run typecheck`,
+- `npm install`, then `npm test` (134 tests), `npm run typecheck`,
   `npm run build` (into `dist/`).
 - `npm run dev` for working, `npm run preview` (port 4173) to see the built
   app; offline support only runs in `preview`.
