@@ -13,6 +13,10 @@ const PEOPLE = {
   silmara: { page: 'silmara/', script: 'script-silmara.json', work: '.work/silmara', app: 'silmara-closet', keys: 'silmaras-closet', who: '', tap: '184,54,42', canvas: '0xf8f0e3' },
 }
 const PERSON = PEOPLE[process.argv[3] || 'marce']
+if (!PERSON || !['en', 'es'].includes(LANG)) {
+  console.error('Usage: node tools/guide-video/record.cjs <en|es> [marce|silmara]')
+  process.exit(1)
+}
 const V = path.join(HERE, PERSON.work) // narration in, recordings out; never committed
 const DIST = path.resolve(HERE, '../../dist')
 const BASE = (process.env.GUIDE_BASE || 'http://localhost:4173/Marcela-s-Closet-/') + PERSON.page

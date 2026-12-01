@@ -6,6 +6,8 @@ from pathlib import Path
 
 LANG = sys.argv[1]
 PERSON = sys.argv[2] if len(sys.argv) > 2 else 'marce'
+if LANG not in ('en', 'es') or PERSON not in ('marce', 'silmara'):
+    sys.exit('Usage: python3 tools/guide-video/compose.py <en|es> [marce|silmara]')
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 # Each person's script, work folder, intro music and the folder her page plays the guide from.

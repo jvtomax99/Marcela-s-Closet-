@@ -94,7 +94,8 @@ used.
   (`public/silmara/`, `assets/icons/silmara-cover-photo.jpg`), made from two
   of her photos with her consent through Jose, 2026-11-30 (her photos are
   never in the repo); the video guides in
-  `public/guide/` show only those, plus a closet drawn in code; her
+  `public/guide/` and `public/silmara/guide/` show only those, plus a
+  closet drawn in code; her
   original photos still never go in. Paid raw files
   (fonts, models) can't be committed either (`docs/assets.md`, section 9).
   The fonts are free and bundled from npm (`@fontsource-variable/...`).
