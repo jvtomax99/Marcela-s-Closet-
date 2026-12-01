@@ -8,6 +8,10 @@
   @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 300 700; src: url(assets/cormorant-garamond-latin-wght-normal-CUoBjw-S.woff2) format('woff2'); }
   @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 300 700; src: url(assets/cormorant-garamond-latin-wght-italic-C-nL33vl.woff2) format('woff2'); }
   :root { --canvas: #fbf3ea; --ink: #2b1a22; --muted: #6e5a63; --accent: #c2255c; --line: #eedfd3; --soft: #fbe3ec; }
+  /* Silmara's "Bossa carioca" colors (src/index.css), for her guide: ?person=silmara. */
+  :root[data-person="silmara"] { --canvas: #f8f0e3; --ink: #14283b; --muted: #5a6672; --accent: #b8362a; --line: #e7dac7; --soft: #fce6de; }
+  :root[data-person="silmara"] body { background: radial-gradient(60% 32rem at 8% 0%, rgb(248 196 176 / .72), transparent 70%), radial-gradient(50% 28rem at 100% 6%, rgb(250 222 160 / .7), transparent 70%), var(--canvas); }
+  :root[data-person="silmara"] .home { background: linear-gradient(160deg, #e7d9c4, #c9d3d6); }
   * { box-sizing: border-box; margin: 0; }
   body { background: radial-gradient(60% 32rem at 8% 0%, rgb(249 201 217 / .75), transparent 70%), radial-gradient(50% 28rem at 100% 10%, rgb(253 214 160 / .55), transparent 70%), var(--canvas);
     color: var(--ink); font-family: Inter, system-ui, sans-serif; width: 390px; height: 844px; overflow: hidden; }
@@ -108,7 +112,9 @@
       newtab: 'Nueva pestaña', share: 'Compartir', bookmark: 'Agregar marcador', copy: 'Copiar', ahs: 'Agregar a pantalla de inicio', find: 'Buscar en la página',
       webapp: 'Abrir como app web', add: 'Agregar', warn: 'Se actualiza sola. Nunca la borres: borrarías tu closet.' },
   }
-  const lang = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en'
+  const params = new URLSearchParams(location.search)
+  const lang = params.get('lang') === 'es' ? 'es' : 'en'
+  if (params.get('person')) document.documentElement.dataset.person = params.get('person')
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T[lang][el.dataset.t]
   window.go = (n) => { document.body.dataset.step = String(n) }

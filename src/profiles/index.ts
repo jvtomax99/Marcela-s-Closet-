@@ -2,7 +2,7 @@ import { marce } from './marce'
 import { silmara } from './silmara'
 import type { Profile, ProfileId } from './types'
 
-export type { Profile, ProfileId, Saying } from './types'
+export type { GuideLanguage, Profile, ProfileId, Saying } from './types'
 
 export const PROFILES: Record<ProfileId, Profile> = { marce, silmara }
 

@@ -13,7 +13,7 @@ export const marce: Profile = {
     { text: 'Oiga, mire, vea.', source: 'El saludo de Cali' },
     { text: 'Cali, capital mundial de la salsa.', source: 'Cali, Valle del Cauca' },
   ],
-  guide: true,
+  guides: ['es', 'en'],
   root: './',
   storage: {
     database: 'closet',

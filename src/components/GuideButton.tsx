@@ -1,22 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GUIDE_LABELS } from '../lib/labels'
 import { APP_VOLUME, setMusicVolume } from '../lib/music'
-import { profile } from '../profiles'
+import { profile, type GuideLanguage } from '../profiles'
 import { Icon } from './Icon'
 import { Sheet } from './Sheet'
 
 /**
- * Whether this person's guide exists. Marce's does; Silmara's isn't made yet (Marce's shows
- * Marce and speaks Spanish), so on her page the play button stays hidden. See SPEC.md.
+ * The narrated guides in `guide/` beside each person's page (made with `tools/guide-video/`):
+ * Marce's in Spanish and English, Silmara's in English. See `guides` in her profile.
  */
-export const GUIDE_READY = profile.guide
-
-/** The narrated guides in `public/guide/` (made with `tools/guide-video/`), Spanish first. */
 const GUIDES = {
   es: { label: GUIDE_LABELS.spanish, video: './guide/guia-es.mp4', poster: './guide/poster-es.webp' },
   en: { label: GUIDE_LABELS.english, video: './guide/guide-en.mp4', poster: './guide/poster-en.webp' },
 } as const
-type Language = keyof typeof GUIDES
+type Language = GuideLanguage
+const LANGUAGES: Language[] = profile.guides
+
+/** Whether this person has a guide at all: without one the play button stays hidden. */
+export const GUIDE_READY = LANGUAGES.length > 0
 
 /** The round play button in the masthead. The sheet it opens lives once, in `GuideSheet`. */
 export function GuideButton({ onOpen, className = '' }: { onOpen: () => void; className?: string }) {
@@ -50,13 +51,13 @@ function useOnline(active: boolean) {
 }
 
 /**
- * The "How it works" sheet: the video and the Español / English switch. Rendered once (not
+ * The "How it works" sheet: the video and the language switch (Marce: Español / English). Rendered once (not
  * inside a part of the masthead that hides when the phone turns). The video streams from the
  * site (the offline copy skips it); without signal the sheet says so. The app's music fades
  * out while the guide plays and comes back after.
  */
 export function GuideSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [language, setLanguage] = useState<Language>('es')
+  const [language, setLanguage] = useState<Language>(LANGUAGES[0] ?? 'en')
   const [failed, setFailed] = useState(false)
   const online = useOnline(open)
   const video = useRef<HTMLVideoElement>(null)
@@ -90,25 +91,28 @@ export function GuideSheet({ open, onClose }: { open: boolean; onClose: () => vo
 
   return (
     <Sheet open={open} onClose={close} title={GUIDE_LABELS.title}>
-      <div role="group" aria-label={GUIDE_LABELS.language} className="mx-auto mb-4 flex w-fit rounded-full bg-sand p-1">
-        {(Object.keys(GUIDES) as Language[]).map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={language === option}
-            onClick={() => {
-              restoreMusic()
-              setFailed(false)
-              setLanguage(option)
-            }}
-            className={`rounded-full px-5 py-2 text-button font-medium transition-colors ${
-              language === option ? 'bg-surface text-ink shadow-card' : 'text-muted hover:text-ink'
-            }`}
-          >
-            {GUIDES[option].label}
-          </button>
-        ))}
-      </div>
+      {/* The language switch, only when there is more than one. */}
+      {LANGUAGES.length > 1 && (
+        <div role="group" aria-label={GUIDE_LABELS.language} className="mx-auto mb-4 flex w-fit rounded-full bg-sand p-1">
+          {LANGUAGES.map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={language === option}
+              onClick={() => {
+                restoreMusic()
+                setFailed(false)
+                setLanguage(option)
+              }}
+              className={`rounded-full px-5 py-2 text-button font-medium transition-colors ${
+                language === option ? 'bg-surface text-ink shadow-card' : 'text-muted hover:text-ink'
+              }`}
+            >
+              {GUIDES[option].label}
+            </button>
+          ))}
+        </div>
+      )}
       {offline ? (
         <p role="status" className="mx-auto max-w-sm py-16 text-center font-serif text-title text-balance">
           {GUIDE_LABELS.offline}

@@ -16,8 +16,8 @@ export const silmara: Profile = {
     { text: 'Quem espera sempre alcança.', source: 'Ditado popular' },
     { text: 'Deus é brasileiro.', source: 'Ditado popular' },
   ],
-  // Her video guide isn't made yet (Marce's shows Marce, in Spanish): the play button hides.
-  guide: false,
+  // Her own guide (Jose, 2026-12-01): English, read by Dani, a Brazilian voice, in her look.
+  guides: ['en'],
   root: '../',
   storage: {
     database: 'silmara-closet',

@@ -50,8 +50,7 @@ so the main address goes straight to her page after that. `?who=silmara`
 or `?who=marce` in a link picks for her. Marce never sees the picker: her
 browser already holds her closet, and a home-screen app never asks. The
 closets are separate databases; each person's backup is turned down by
-the other's app. Silmara's video guide isn't made, so her page hides the
-play button.
+the other's app. Silmara's video guide came after (below), in English.
 Compared with Netflix and Disney+ ("Who's watching?" on every launch, one
 icon for everyone), iPhone apps with alternate icons (native apps only)
 and Instagram-style account switchers (one shared app): here the pick
@@ -63,7 +62,7 @@ and name, and the closets never share storage.
   a fresh browser at the main address shows the picker once.
 - Not in v1: switching person inside an installed app; adding a person
   from inside the app (Jose asks: a profile and her pictures); a picker on
-  every launch; Silmara's video guide; the app in Portuguese.
+  every launch; the app in Portuguese.
 - Weak spot: someone who adds the main address to her home screen before
   picking gets Marce's icon for good (iPhone keeps it). Hence the direct
   link for Silmara and the "Add to Home Screen" line after the pick.
@@ -629,4 +628,23 @@ Runway, music with ElevenLabs (`CREDITS.md`).
     Marce's settings could never fire. Fixed, with tests.
   - [x] Live, and Marce's app still opens her closet (Jose, 2026-12-01).
   - [ ] Silmara added it to her iPhone home screen with her own icon.
+- [ ] Silmara's video guide (Jose, 2026-12-01): her own "How it works",
+  English only (Jose's pick), read by Dani, a Brazilian ElevenLabs voice
+  with a Rio accent; the same 9 scenes as Marce's, recorded on her page
+  (her colors, Rio intro, her face as the icon in the home-screen step),
+  her bossa nova under it. Opens "Oi, Silmara!" and closes "Tchau,
+  Silmara!" (with the name last in English, the voice said "Somara").
+  Her play button shows, with no language switch.
+  Compared with Marce's guide (Spanish and English, Colombian voice):
+  the tools now take a person, so a third person's guide is the same
+  two commands. Not in v1: a Portuguese version (credits; Jose may ask
+  later).
+  - Done when: her page's play button plays her guide; Marce's guide and
+    switch are unchanged; the video stays out of the offline copy.
+  - [x] Built and checked: 134 tests, typecheck and build pass; 100 s,
+    4.6 MB; every scene checked frame by frame; her page plays
+    `silmara/guide/guide-en.mp4` with no switch at 390 and 1440 px,
+    Marce's still plays Spanish first with the switch; the offline copy
+    (11 files) holds no guide; no console errors.
+  - [ ] Live, and Silmara has watched it on her iPhone.
 - [ ] Phase next: to decide with Jose.

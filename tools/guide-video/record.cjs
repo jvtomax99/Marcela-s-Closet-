@@ -1,5 +1,5 @@
-// Records the Closet app guide for one language, timed to that language's narration.
-// Usage: node tools/guide-video/record.cjs <en|es>   (see README.md: build and serve the app first)
+// Records the Closet app guide for one person and language, timed to that language's narration.
+// Usage: node tools/guide-video/record.cjs <en|es> [marce|silmara]   (see README.md: build and serve the app first)
 const { chromium } = require('playwright')
 const fs = require('fs')
 const path = require('path')
@@ -7,9 +7,19 @@ const { execSync } = require('child_process')
 
 const LANG = process.argv[2]
 const HERE = __dirname
-const V = path.join(HERE, '.work') // narration in, recordings out; never committed
+// Each person's page, script, stand-in backup and settings prefix (src/profiles/). Marce's are the originals.
+const PEOPLE = {
+  marce: { page: '', script: 'script.json', work: '.work', app: 'closet', keys: 'marcelas-closet', who: 'who=marce&', tap: '194,37,92', canvas: '0xfbf3ea' },
+  silmara: { page: 'silmara/', script: 'script-silmara.json', work: '.work/silmara', app: 'silmara-closet', keys: 'silmaras-closet', who: '', tap: '184,54,42', canvas: '0xf8f0e3' },
+}
+const PERSON = PEOPLE[process.argv[3] || 'marce']
+if (!PERSON || !['en', 'es'].includes(LANG)) {
+  console.error('Usage: node tools/guide-video/record.cjs <en|es> [marce|silmara]')
+  process.exit(1)
+}
+const V = path.join(HERE, PERSON.work) // narration in, recordings out; never committed
 const DIST = path.resolve(HERE, '../../dist')
-const BASE = process.env.GUIDE_BASE || 'http://localhost:4173/Marcela-s-Closet-/'
+const BASE = (process.env.GUIDE_BASE || 'http://localhost:4173/Marcela-s-Closet-/') + PERSON.page
 const SCENES = ['s1-intro', 's1b-install', 's2-today', 's3-add', 's4-looks', 's5-lookbook', 's6-forgotten', 's7-backup', 's8-close']
 const PAD = 0.9 // seconds of breathing room after each line
 
@@ -82,7 +92,7 @@ const CLOSET = [
 const RIPPLE = `
   addEventListener('pointerdown', (e) => {
     const d = document.createElement('div')
-    d.style.cssText = 'position:fixed;left:' + (e.clientX - 22) + 'px;top:' + (e.clientY - 22) + 'px;width:44px;height:44px;border-radius:50%;background:rgba(194,37,92,.35);border:2px solid rgba(194,37,92,.8);pointer-events:none;z-index:2147483647;transition:transform .55s ease-out, opacity .55s ease-out'
+    d.style.cssText = 'position:fixed;left:' + (e.clientX - 22) + 'px;top:' + (e.clientY - 22) + 'px;width:44px;height:44px;border-radius:50%;background:rgba(${PERSON.tap},.35);border:2px solid rgba(${PERSON.tap},.8);pointer-events:none;z-index:2147483647;transition:transform .55s ease-out, opacity .55s ease-out'
     document.documentElement.appendChild(d)
     requestAnimationFrame(() => { d.style.transform = 'scale(1.9)'; d.style.opacity = '0' })
     setTimeout(() => d.remove(), 700)
@@ -100,7 +110,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
   const day = (offset) => { const d = new Date(Date.now() - offset * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
   let ctx = await chromium.launchPersistentContext(profile, { viewport: { width: 390, height: 844 } })
   let page = ctx.pages()[0] ?? (await ctx.newPage())
-  await page.goto(BASE + '?who=marce&intro=0#/closet')
+  await page.goto(BASE + `?${PERSON.who}intro=0#/closet`)
   const now = Date.now()
   const items = []
   for (const [id, name, category, kind, colors, hex, formality, seasons, favorite] of CLOSET) {
@@ -108,7 +118,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
       createdAt: now - 60 * 864e5, photo: { type: 'image/jpeg', base64: await page.evaluate(drawGarment, { kind, color: hex }) } })
   }
   const look = (id, ids, name, rating) => ({ id, signature: [...ids].sort().join('+'), itemIds: ids, status: 'saved', name, rating, createdAt: now - 20 * 864e5 })
-  const backup = { app: 'closet', version: 1, exportedAt: now, items,
+  const backup = { app: PERSON.app, version: 1, exportedAt: now, items,
     outfits: [look('l1', ['t1', 'b1', 's2'], 'Look Nº 1', 5), look('l2', ['d2', 's3', 'g1'], 'Look Nº 2', 0)],
     wears: [
       { id: 'w1', date: day(45), itemIds: ['t4', 'b2', 's1'], createdAt: now - 45 * 864e5 },
@@ -120,7 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
   fs.writeFileSync(path.join(V, 'mango-top.jpg'), Buffer.from(await page.evaluate(drawGarment, { kind: 'top', color: '#f2a93b' }), 'base64'))
   await page.locator('input[type=file][accept*="json"]').setInputFiles(path.join(V, 'standin-backup.json'))
   await page.getByText(/Restored 14 pieces/).waitFor()
-  await page.evaluate(() => localStorage.setItem('marcelas-closet:last-backup', String(Date.now())))
+  await page.evaluate((keys) => localStorage.setItem(`${keys}:last-backup`, String(Date.now())), PERSON.keys)
   await page.waitForTimeout(1500) // let the offline helper settle
   await ctx.close()
 
@@ -162,17 +172,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
   await finish('s1-intro')
 
   // 1b. Putting Closet on the home screen: an illustrated step (Safari's menus can't be recorded here).
-  const install = JSON.parse(fs.readFileSync(path.join(HERE, 'script.json'), 'utf8')).find((s) => s.id === 's1b-install')
+  const install = JSON.parse(fs.readFileSync(path.join(HERE, PERSON.script), 'utf8')).find((s) => s.id === 's1b-install')
   const text = install[LANG]
   const spoken = dur('s1b-install')
   // The illustrated step is served next to the built app (a scratch copy; the next build drops it).
   // Its fonts point at the build's own files, whose names change with each font update.
   const fontFile = (style) => fs.readdirSync(path.join(DIST, 'assets')).find((f) => f.startsWith(`cormorant-garamond-latin-wght-${style}-`))
+  // It sits beside the person's page, so its icon is hers; from Silmara's folder the fonts are one up.
   const installPage = fs.readFileSync(path.join(HERE, 'install.html'), 'utf8')
     .replace(/cormorant-garamond-latin-wght-normal-[^)]+\.woff2/, fontFile('normal'))
     .replace(/cormorant-garamond-latin-wght-italic-[^)]+\.woff2/, fontFile('italic'))
-  fs.writeFileSync(path.join(DIST, 'guide-install.html'), installPage)
-  await page.goto(BASE + `guide-install.html?lang=${LANG}`)
+    .replaceAll('url(assets/', PERSON.page ? 'url(../assets/' : 'url(assets/')
+  const installFile = path.join(DIST, PERSON.page, 'guide-install.html')
+  fs.writeFileSync(installFile, installPage)
+  await page.goto(BASE + `guide-install.html?lang=${LANG}${PERSON.page ? '&person=' + PERSON.page.slice(0, -1) : ''}`)
   await page.waitForTimeout(300)
   start('s1b-install')
   for (const [i, cue] of install.cues[LANG].entries()) {
@@ -231,7 +244,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
   // 7. Backup: the note, Back up now.
   start('s7-backup')
-  await page.evaluate(() => { localStorage.removeItem('marcelas-closet:last-backup'); dispatchEvent(new StorageEvent('storage')); scrollTo({ top: 0, behavior: 'smooth' }) })
+  await page.evaluate((keys) => { localStorage.removeItem(`${keys}:last-backup`); dispatchEvent(new StorageEvent('storage')); scrollTo({ top: 0, behavior: 'smooth' }) }, PERSON.keys)
   await at(0.72, 's7-backup')
   const download = page.waitForEvent('download').catch(() => null)
   await page.getByRole('note').getByRole('button', { name: 'Back up now' }).click()
@@ -248,7 +261,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
   await cdp.send('Page.stopScreencast')
   await ctx.close()
-  fs.rmSync(path.join(DIST, 'guide-install.html'), { force: true })
+  fs.rmSync(installFile, { force: true })
   // Frames come only when the screen changes: hold each until the next, then encode at 30 fps.
   const list = ['ffconcat version 1.0']
   frames.forEach((f, i) => {
@@ -259,7 +272,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
   fs.writeFileSync(path.join(vids, 'frames.txt'), list.join('\n'))
   const video = path.join(V, `screen-${LANG}.mp4`)
   const first = frames[0].t - t0 / 1000 // the video starts at the first frame
-  execSync(`ffmpeg -v error -y -f concat -safe 0 -i ${path.join(vids, 'frames.txt')} -vf "fps=30,scale=780:1688:force_original_aspect_ratio=decrease,pad=780:1688:(ow-iw)/2:(oh-ih)/2:color=0xfbf3ea,format=yuv420p" -c:v libx264 -crf 18 -preset medium ${video}`)
+  execSync(`ffmpeg -v error -y -f concat -safe 0 -i ${path.join(vids, 'frames.txt')} -vf "fps=30,scale=780:1688:force_original_aspect_ratio=decrease,pad=780:1688:(ow-iw)/2:(oh-ih)/2:color=${PERSON.canvas},format=yuv420p" -c:v libx264 -crf 18 -preset medium ${video}`)
   for (const id of Object.keys(marks)) marks[id] = +(marks[id] - first).toFixed(3)
   fs.writeFileSync(path.join(V, `marks-${LANG}.json`), JSON.stringify({ marks, durations: D, end: end - first, video, frames: frames.length }, null, 2))
   console.log(LANG, 'recorded', JSON.stringify(marks), 'end', end.toFixed(1))
