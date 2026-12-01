@@ -9,7 +9,7 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
 
 ## Folders and key files
 
-- `index.html`: the page shell and the iPhone home-screen settings
+- `index.html`: Marce's page (the main page): the shell and the iPhone home-screen settings
   (`apple-mobile-web-app-*`, `theme-color`, manifest link, icon).
 - `vite.config.ts`: build and test settings; `base: './'` makes every
   built path relative, so the app works in Pages' sub-folder. `tsconfig.json`: types.
@@ -27,7 +27,22 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
     icons, drawn by `assets/icons/make-icons.mjs` over `assets/icons/cover-photo.jpg`
     (run by hand, not part
     of the build; it also writes `scripts/closet.ico`).
-- `src/main.tsx`: starts the app and registers `./sw.js` (only in a built
+- `silmara/index.html`: Silmara's page, the same shell with
+  `data-profile="silmara"`, her colors, icon and manifest. Vite builds both
+  pages from the same code (`vite.config.ts`, two inputs); both share
+  `dist/assets/` (`./assets/` from Marce's page, `../assets/` from hers).
+- `public/silmara/`: Silmara's files beside her page: `intro/` (her clip,
+  waiting picture and bossa nova music), icons and `manifest.webmanifest`.
+  The app's relative paths (`intro/…`, `./`) find hers from her page.
+- `src/profiles/`: who each page is for. `marce.ts`, `silmara.ts`
+  (name, greeting and its language, sayings, guide or not, `root`, and the
+  storage names), `index.ts` (`profile`, read once from `<html
+  data-profile>` before anything opens the database; `storageKey`),
+  `profiles.test.ts` (Marce's names pinned, Silmara's apart, each backup
+  refusing the other, each page naming its own icon).
+- `src/main.tsx`: decides whose closet first (`src/lib/picker.ts`: the main
+  page shows `Picker` only to a new visitor; Silmara's page always opens),
+  then starts the app and registers the one offline helper (`${profile.root}sw.js`) (only in a built
   version, `import.meta.env.PROD`).
 - `src/App.tsx`: switches between the three pages by the address's `#/`
   part, and shows the intro screen on top at every launch.
@@ -53,7 +68,8 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
     tests.
 - `src/db/`: storage.
   - `index.ts`: the Dexie database and every read and write.
-  - `backup.ts`: Back up / Restore to a `.json` file.
+  - `backup.ts`: Back up / Restore to a `.json` file, per person
+    (`isBackupFor`).
   - `db.test.ts`, `backup.test.ts`, `upgrade.test.ts` (a version-1
     closet opens intact), `upgrade-v2.test.ts` (a version-2 closet opens
     intact): 17 tests (with `fake-indexeddb`).
@@ -91,7 +107,13 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
 Nothing leaves the device. There is no account, database server or
 analytics.
 
-- **The closet** is the browser's IndexedDB database `closet` (Dexie,
+- **Whose closet**: each page reads its person once (`src/profiles/`).
+  Marce's database is `closet`, Silmara's `silmara-closet`; each person's
+  small settings sit under her own prefix (`marcelas-closet:`,
+  `silmaras-closet:`). The picker's one key, `closet-picker:choice`
+  (`marce` or `silmara`), sits outside both; asking whether Marce's
+  database exists (`Dexie.exists`) never creates it.
+- **The closet** is the browser's IndexedDB database `closet` (Silmara's: `silmara-closet`; Dexie,
   `version(1)` for pieces and looks, `version(2)` added what she wore,
   `version(3)` added her "On me" photos), four tables:
   - `items` (indexed by `id`, `category`, `createdAt`): one row per piece.
@@ -135,6 +157,8 @@ analytics.
   at a time, with a small penalty for reusing a piece so the list stays
   varied. The same closet always gives the same looks.
 - **Backup file**: `{ app: "closet", version: 1, items, outfits, wears, onMe }`
+  (Silmara's: `app: "silmara-closet"`, file `silmara-closet-backup-…`; each
+  app turns down the other's)
   (`wears` since Phase 2, `onMe` since the "On me" photos; a file without
   them restores as before, and an older copy of the app ignores them), each
   photo inside as base64 text. Restore merges: a piece or look in both is replaced by the
@@ -186,7 +210,9 @@ analytics.
   (`closet-app:/Marcela-s-Closet-/` on Pages); with no internet, or no
   answer within 4 s (one bar of signal), the saved copy answers (the
   download carries on and updates the copy), and a page load falls back to
-  the saved folder page. With no saved copy it keeps waiting. The built
+  its person's saved page (`silmara/` for hers, the folder page for
+  Marce's, `homePageFor`). Silmara's address without its last slash
+  (`…/silmara`) is sent to `silmara/` first, so her relative paths work. With no saved copy it keeps waiting. The built
   `assets/` files get a new name per version, so they come straight from
   the copy when it has them, and from the internet only the first time.
   A page is saved only after every `assets/` file it names is saved, so a

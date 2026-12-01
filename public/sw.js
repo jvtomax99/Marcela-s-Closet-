@@ -31,6 +31,14 @@ async function dropOldSongs() {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return
+  // Silmara's address typed without its last slash: send her to `silmara/` (online or not), so
+  // her page's relative paths find her own files, icon included. Pages would redirect too, but
+  // a page load answered with a followed redirect fails.
+  const url = new URL(request.url)
+  if (request.mode === 'navigate' && url.pathname === `${new URL(SCOPE).pathname}silmara`) {
+    event.respondWith(Response.redirect(`${SCOPE}silmara/${url.search}`, 302))
+    return
+  }
   // The video guide (guide/) streams from the internet and is never kept in the offline copy:
   // about 9 MB she doesn't need on the phone, and iPhone asks for videos in pieces anyway.
   if (new URL(request.url).pathname.startsWith(`${new URL(SCOPE).pathname}guide/`)) return
@@ -95,7 +103,11 @@ async function save(request, response) {
 async function savePage(request, response) {
   const html = await response.clone().text()
   const cache = await caches.open(CACHE)
-  const files = [...html.matchAll(/(?:src|href)=["'](\.?\/?assets\/[^"'?#]+)/g)].map((m) => new URL(m[1], SCOPE).href)
+  // `./assets/…` on Marce's page, `../assets/…` on Silmara's (one folder down): both are the
+  // app's own built files, found from the page's own address.
+  const files = [...html.matchAll(/(?:src|href)=["']((?:\.{1,2}\/|\/)?assets\/[^"'?#]+)/g)]
+    .map((m) => new URL(m[1], request.url).href)
+    .filter((url) => url.startsWith(SCOPE))
   for (const url of files) {
     if (await cache.match(url, { ignoreVary: true })) continue
     const file = await fetch(url)
@@ -109,12 +121,19 @@ async function savedCopy(request) {
   return lookUp(request).catch(() => undefined)
 }
 
+/** Whose page an address belongs to: Silmara's folder, or the app's main folder (Marce's). */
+function homePageFor(url) {
+  const silmara = `${SCOPE}silmara/`
+  return url.startsWith(silmara) ? silmara : SCOPE
+}
+
 async function lookUp(request) {
   const cache = await caches.open(CACHE)
   // ignoreVary: the app's own files are the same whichever way they were requested.
   const cached = await cache.match(request, { ignoreVary: true })
   if (cached) return cached
-  // A page load with no copy of its own falls back to the app's folder page (never the address's `/`).
-  if (request.mode === 'navigate') return cache.match(SCOPE, { ignoreVary: true })
+  // A page load with no copy of its own falls back to its person's page: Silmara's folder for
+  // hers, the app's folder for Marce's (never the address's `/`, never the other person's).
+  if (request.mode === 'navigate') return cache.match(homePageFor(request.url), { ignoreVary: true })
   return undefined
 }

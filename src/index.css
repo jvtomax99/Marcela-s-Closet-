@@ -47,6 +47,8 @@
   --deck: linear-gradient(#34222b, #1f1218);
   --on-deck: #fbf3ea;
   --deck-shadow: 0 14px 30px -10px rgb(43 16 30 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  /* Copacabana's waves on the deck: Silmara's look only (none for Marce). */
+  --waves-deck: none;
   /* The hibiscus light under the current tab. */
   --deck-glow: 0 0 10px var(--accent);
   /* The enamel pin on each print: a shine top left, a shade bottom right, a small drop. */
@@ -88,6 +90,101 @@
     --key-ink-shadow: inset 0 1px 0 #ffffff, 0 4px 12px -3px rgb(0 0 0 / 0.6);
     --deck: linear-gradient(#2a1a22, #120b0f);
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Silmara's page (`silmara/index.html`, `<html data-profile="silmara">`): "Bossa carioca"
+   (Jose, 2026-11-30). Only these values differ from Marce's; everything else is shared. */
+:root[data-profile='silmara'] {
+  /* "Bossa carioca" (Jose, 2026-11-30): Ipanema sand, deep-sea ink, a sunset red-coral accent,
+     with gold and palm green, and Copacabana's black-and-white waves. */
+  --canvas: #f8f0e3;
+  --surface: #ffffff;
+  --sand: #efe2cf;
+  --board: #f3e6d3;
+  --ink: #14283b;
+  --muted: #5a6672;
+  --line: #e7dac7;
+  --accent: #b8362a;
+  --on-accent: #ffffff;
+  /* The two supporting colors: icon blobs and small marks only, never text. Sunset gold and palm. */
+  --mango: #f0b03a;
+  --palm: #1b6e52;
+  /* Sticker icons: their outline, the record's body, and the soft fill behind a chosen chip. */
+  --icon-line: #14283b;
+  --vinyl: #14283b;
+  --accent-soft: #fce6de;
+  /* The white border around each photo in a look, like a print pinned to a board. */
+  --mat: #fffdf8;
+  /* Behind a photo framed wider than itself (Frame it): the light sand, in both modes, as it is stored. */
+  --photo-fill: #efe2cf;
+  /* Frame it: the photo outside the frame. */
+  --frame-dim: rgb(8 18 28 / 0.62);
+  --print-shadow: 0 1px 1px rgb(20 40 59 / 0.07), 0 6px 14px -4px rgb(20 40 59 / 0.17),
+    0 22px 40px -18px rgb(20 40 59 / 0.28);
+  /* Cards and floating bars (after Interpreter Hub's "finish"): a bright top edge and a sea-tinted lift. */
+  --card-shadow: 0 1px 0 0 inset rgb(255 255 255 / 0.82), 0 1px 2px rgb(14 30 46 / 0.06),
+    0 14px 30px -14px rgb(14 30 46 / 0.3);
+  /* An Ipanema sunset behind the page: coral top left, gold top right. */
+  --mesh: radial-gradient(60% 32rem at 8% 0%, rgb(248 196 176 / 0.72), transparent 70%),
+    radial-gradient(50% 28rem at 100% 6%, rgb(250 222 160 / 0.7), transparent 70%);
+  --glass: rgb(255 255 255 / 0.72);
+  /* "Record shop" details, kept from Marce's app. Hi-fi keys: a glossy face, a bright top edge, a short drop. */
+  --key-face: linear-gradient(#ffffff, #f5ecdf);
+  --key-edge: #e3d5c1;
+  --key-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgb(14 30 46 / 0.06), 0 3px 8px -3px rgb(14 30 46 / 0.25);
+  --key-pressed: inset 0 2px 4px rgb(14 30 46 / 0.14);
+  /* The dark key (Wore it, Back up now, Add a piece): deep-sea ink with a sheen. */
+  --key-ink-face: linear-gradient(#243a50, #12202e);
+  --key-ink-edge: #0c1722;
+  --key-ink-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 4px 10px -3px rgb(14 30 46 / 0.5);
+  /* The deck: the tab bar, the sea at night in both modes, with sand-colored words on it. */
+  --deck: linear-gradient(#1f3549, #0f1c29);
+  --on-deck: #f8f0e3;
+  --deck-shadow: 0 14px 30px -10px rgb(14 30 46 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  /* Copacabana's promenade waves (drawn in code): a band under the masthead, faint on the deck. */
+  --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 3 C 10 3 10 9 20 9 S 30 3 40 3' fill='none' stroke='%2314283b' stroke-width='3'/%3E%3C/svg%3E");
+  --waves-deck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 3 C 10 3 10 9 20 9 S 30 3 40 3' fill='none' stroke='%23f8f0e3' stroke-opacity='.07' stroke-width='3'/%3E%3C/svg%3E");
+  /* The sunset light under the current tab. */
+  --deck-glow: 0 0 10px var(--accent);
+  /* The enamel pin on each print: a shine top left, a shade bottom right, a small drop. */
+  --pin-shadow: 0 3px 4px rgb(0 0 0 / 0.3), inset -2px -3px 0 rgb(0 0 0 / 0.18), inset 2px 2px 0 rgb(255 255 255 / 0.45);
+  /* Fine paper grain, drawn by the browser so there's no image to download. */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-profile='silmara'] {
+    --canvas: #0f1a24;
+    --surface: #182634;
+    --sand: #1f2f3e;
+    --board: #1a2a38;
+    --ink: #f4ece0;
+    --muted: #a9b4be;
+    --line: #2a3a4a;
+    --accent: #ff8a6b;
+    --on-accent: #0f1a24;
+    --mango: #f6c255;
+    --palm: #4cc49a;
+    --icon-line: #f4ece0;
+    --vinyl: #08111a;
+    --accent-soft: #3d2420;
+    --mat: #f4ece0;
+    --print-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 18px -6px rgb(0 0 0 / 0.5),
+      0 24px 44px -18px rgb(0 0 0 / 0.6);
+    --card-shadow: 0 1px 0 0 inset rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3),
+      0 16px 32px -14px rgb(0 0 0 / 0.6);
+    --mesh: radial-gradient(60% 32rem at 8% 0%, rgb(184 54 42 / 0.24), transparent 70%),
+      radial-gradient(50% 28rem at 100% 6%, rgb(240 176 58 / 0.12), transparent 70%);
+    --glass: rgb(24 38 52 / 0.72);
+    --key-face: linear-gradient(#22344a, #182634);
+    --key-edge: #2f4459;
+    --key-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 3px 8px -3px rgb(0 0 0 / 0.6);
+    --key-pressed: inset 0 2px 4px rgb(0 0 0 / 0.4);
+    --key-ink-face: linear-gradient(#fffaf2, #ebe0cf);
+    --key-ink-edge: #f4ece0;
+    --key-ink-shadow: inset 0 1px 0 #ffffff, 0 4px 12px -3px rgb(0 0 0 / 0.6);
+    --deck: linear-gradient(#18293a, #08111a);
+    --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 3 C 10 3 10 9 20 9 S 30 3 40 3' fill='none' stroke='%23f4ece0' stroke-width='3'/%3E%3C/svg%3E");
   }
 }
 
@@ -264,7 +361,7 @@ select {
 
   /* The deck: the tab bar. */
   .deck {
-    background: var(--deck);
+    background: var(--waves-deck) 0 0 / 2.5rem 0.75rem, var(--deck);
     color: var(--on-deck);
     /* The sticker icons on it take a cream outline. */
     --icon-line: var(--on-deck);
@@ -293,6 +390,12 @@ select {
       repeating-radial-gradient(circle, transparent 0 3px, rgb(255 255 255 / 0.05) 3px 4px),
       conic-gradient(from 30deg, transparent 0 10%, rgb(255 255 255 / 0.16) 14%, transparent 20% 60%, rgb(255 255 255 / 0.1) 64%, transparent 70%);
   }
+}
+
+/* Copacabana's promenade (Silmara's look): a band of waves, the rule under her masthead. */
+.waves {
+  height: 0.75rem;
+  background: var(--waves) 0 0 / 2.5rem 0.75rem repeat-x;
 }
 
 /* A record turns while the intro's music plays; it stands still otherwise or for reduced motion. */

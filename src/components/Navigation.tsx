@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import type { Route } from '../lib/useRoute'
 import { Icon, type IconName } from './Icon'
-import { GuideButton, GuideSheet } from './GuideButton'
+import { profile } from '../profiles'
+import { GUIDE_READY, GuideButton, GuideSheet } from './GuideButton'
 import { MusicPlayer } from './MusicPlayer'
 
 const LINKS: { route: Route; label: string; icon: IconName }[] = [
@@ -10,6 +11,9 @@ const LINKS: { route: Route; label: string; icon: IconName }[] = [
   { route: 'looks', label: 'Looks', icon: 'looks' },
   { route: 'lookbook', label: 'Lookbook', icon: 'vinyl' },
 ]
+
+/** Silmara's "Bossa carioca" look draws the masthead's rule as Copacabana's waves. */
+const WAVES = profile.id === 'silmara'
 
 const EDITION = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
@@ -19,13 +23,15 @@ export function Navigation({ route }: { route: Route }) {
   const openGuide = () => setGuide(true)
   return (
     <>
-      <GuideSheet open={guide} onClose={() => setGuide(false)} />
+      {GUIDE_READY && <GuideSheet open={guide} onClose={() => setGuide(false)} />}
       <header className="relative mx-auto max-w-6xl px-4 sm:px-8">
         {/* The music: a record top right on phones (Jose, 2026-11-23); it opens her Spotify playlist. */}
         <MusicPlayer className="absolute top-3 right-4 sm:right-8 md:hidden" />
         {/* The video guide: top left on phones, opposite the music. */}
-        <GuideButton onOpen={openGuide} className="absolute top-3 left-4 sm:left-8 md:hidden" />
-        <div className="grid grid-cols-1 items-center gap-1 border-b border-line pt-5 pb-3 text-center md:grid-cols-[1fr_auto_1fr] md:pt-7 md:pb-4">
+        {GUIDE_READY && <GuideButton onOpen={openGuide} className="absolute top-3 left-4 sm:left-8 md:hidden" />}
+        <div
+          className={`grid grid-cols-1 items-center gap-1 pt-5 pb-3 text-center md:grid-cols-[1fr_auto_1fr] md:pt-7 md:pb-4 ${WAVES ? '' : 'border-b border-line'}`}
+        >
           <p className="hidden text-eyebrow text-muted uppercase md:block md:text-left">The {EDITION} edit</p>
           <a href="#/closet" className="font-serif text-[2rem] leading-none tracking-tight italic md:text-[2.5rem]">
             Closet
@@ -54,10 +60,12 @@ export function Navigation({ route }: { route: Route }) {
                 </a>
               )
             })}
-            <GuideButton onOpen={openGuide} className="-my-2" />
+            {GUIDE_READY && <GuideButton onOpen={openGuide} className="-my-2" />}
             <MusicPlayer className="relative -my-2" />
           </nav>
         </div>
+        {/* Silmara's page: Copacabana's promenade waves as the masthead's rule (2026-11-30). */}
+        {WAVES && <div aria-hidden="true" className="waves opacity-90" />}
       </header>
 
       {/* Phone: a floating capsule under the thumb, with a pill behind the current page (after Interpreter Hub). */}

@@ -1,9 +1,11 @@
 import type { ClothingItem, OnMePhoto, Outfit, Wear } from '../types'
+import { profile, type Profile } from '../profiles'
 import { db } from './index'
 
 /** Everything in the closet, photos included, as one file that can be saved anywhere. */
 interface BackupFile {
-  app: 'closet'
+  /** Whose closet: `closet` (Marce's, as always) or `silmara-closet`. */
+  app: string
   version: 1
   exportedAt: number
   items: (Omit<ClothingItem, 'photo'> & { photo: EncodedPhoto })[]
@@ -44,7 +46,7 @@ export async function exportCloset(): Promise<File> {
     db.onMe.toArray(),
   ])
   const backup: BackupFile = {
-    app: 'closet',
+    app: profile.storage.backupApp,
     version: 1,
     exportedAt: Date.now(),
     items: await Promise.all(
@@ -63,12 +65,13 @@ export async function exportCloset(): Promise<File> {
     ),
   }
   const date = new Date().toISOString().slice(0, 10)
-  return new File([JSON.stringify(backup)], `closet-backup-${date}.json`, { type: 'application/json' })
+  return new File([JSON.stringify(backup)], `${profile.storage.backupFilePrefix}-${date}.json`, { type: 'application/json' })
 }
 
-function isBackup(value: unknown): value is BackupFile {
+/** A backup of this person's closet (another person's file is turned down, so closets never mix). */
+export function isBackupFor(value: unknown, owner: Profile): value is BackupFile {
   const data = value as BackupFile
-  return data?.app === 'closet' && Array.isArray(data.items) && Array.isArray(data.outfits)
+  return data?.app === owner.storage.backupApp && Array.isArray(data.items) && Array.isArray(data.outfits)
 }
 
 /**
@@ -82,7 +85,7 @@ export async function importCloset(file: Blob): Promise<{ items: number; outfits
   } catch {
     throw new Error('not-a-backup')
   }
-  if (!isBackup(data)) throw new Error('not-a-backup')
+  if (!isBackupFor(data, profile)) throw new Error('not-a-backup')
   const backup = data
 
   const items: ClothingItem[] = backup.items.map((item) => ({

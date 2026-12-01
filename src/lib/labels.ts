@@ -1,3 +1,4 @@
+import { profile } from '../profiles'
 import type { Category, ColorName, Formality, Occasion, Pattern, Season } from '../types'
 
 export const CATEGORY_LABELS: Record<Category, string> = {
@@ -103,29 +104,32 @@ export function joinWithAnd(list: string[]): string {
   return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`
 }
 
-export const OWNER_NAME = 'Marce'
-
-/**
- * Sayings from Cali for the greeting, one a day. Real local sayings and nicknames, not song
- * lyrics. Marce can change or add to these.
- */
-const DICHOS: { text: string; source: string }[] = [
-  { text: 'Cali es Cali, lo demás es loma.', source: 'Dicho caleño' },
-  { text: 'Cali, la sucursal del cielo.', source: 'Así le dicen a Cali' },
-  { text: 'Oiga, mire, vea.', source: 'El saludo de Cali' },
-  { text: 'Cali, capital mundial de la salsa.', source: 'Cali, Valle del Cauca' },
-]
+/** Who the app greets, in her language (Spanish for Marce, Portuguese for Silmara, on purpose). */
+export const OWNER_NAME = profile.ownerName
+export const GREETING = profile.greeting
+export const GREETING_LANG = profile.lang
 
 /** The same saying all day, a new one tomorrow. */
-export function dichoOfTheDay(now = new Date()) {
+export function sayingOfTheDay(now = new Date()) {
   const start = new Date(now.getFullYear(), 0, 0)
   const day = Math.floor((now.getTime() - start.getTime()) / 86_400_000)
-  return DICHOS[day % DICHOS.length]
+  return profile.sayings[day % profile.sayings.length]
 }
+
+/** "Whose closet is this?": the one-time pick on the main page (src/components/Picker.tsx). */
+export const PICKER_LABELS = {
+  kicker: 'Closet',
+  title: 'Whose closet is this?',
+  lead: 'Pick once. Your closet stays on this phone.',
+  hello: (name: string) => `Hi, ${name}`,
+  install: 'Once it opens, tap Share, then Add to Home Screen, so the app keeps your face and your closet.',
+  open: 'Open my closet',
+  back: 'Not you? Go back',
+} as const
 
 /** Words on the intro screen (the wardrobe that opens before the app). */
 export const INTRO_LABELS = {
-  kicker: 'Marce’s',
+  kicker: `${profile.ownerName}’s`,
   title: 'Closet',
   tagline: 'Outfits from the clothes you already own.',
   withSound: 'Open with sound',

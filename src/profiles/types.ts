@@ -1,0 +1,35 @@
+/** Who a page of the app is for. Each person has her own page, look, words and closet. */
+export type ProfileId = 'marce' | 'silmara'
+
+export interface Saying {
+  text: string
+  source: string
+}
+
+export interface Profile {
+  id: ProfileId
+  /** The name in the greeting and on the intro ("Marce", "Silmara"). */
+  ownerName: string
+  /** "Hola", "Oi": the greeting before her name. */
+  greeting: string
+  /** The language of the greeting and the sayings, for screen readers. */
+  lang: string
+  /** One a day, under the greeting. Real local sayings, not song lyrics. */
+  sayings: Saying[]
+  /** Whether her "How it works" video guide exists in `guide/` beside her page. */
+  guide: boolean
+  /** From her page to the app's main folder, where the offline helper lives. */
+  root: string
+  /**
+   * Where her closet and settings are kept on the device. The whole jvtomax99.github.io
+   * address shares one storage, so these must never be the same for two people, and must
+   * never change once she has a closet (Marce's are the names her app always used).
+   */
+  storage: {
+    database: string
+    backupApp: string
+    backupFilePrefix: string
+    keyPrefix: string
+    updateTriedKey: string
+  }
+}
