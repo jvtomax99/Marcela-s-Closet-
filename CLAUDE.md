@@ -16,9 +16,10 @@ FILL for Jose), `docs/ARCHITECTURE.md` (map of files and how data moves),
 
 Live on GitHub Pages: Marce's page since 2026-11-20, Silmara's page
 (`silmara/`) and the "Whose closet is this?" picker since PR #15
-(2026-12-01). Waiting on Jose: Marce's iPhone app still opens her closet,
-and Silmara's home-screen icon shows her face (`SPEC.md`, "Two people,
-one app"). Her separate repo (`jvtomax99/Silmara-Closet-`) is no longer
+(2026-12-01); Marce's iPhone app still opens her closet (Jose, same
+day). Waiting on Jose: Silmara's home-screen icon shows her face
+(`SPEC.md`, "Two people, one app"). Send her the `silmara/` link, not the
+main one: a browser that ever opened Marce's app skips the picker. Her separate repo (`jvtomax99/Silmara-Closet-`) is no longer
 used.
 
 ## Rules for this repo
