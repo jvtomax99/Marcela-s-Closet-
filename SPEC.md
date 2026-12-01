@@ -627,6 +627,6 @@ Runway, music with ElevenLabs (`CREDITS.md`).
     on the picker stuck, even in a browser holding Marce's closet (now
     kept only on "Open my closet", and Marce's closet wins); one check for
     Marce's settings could never fire. Fixed, with tests.
-  - [ ] Live, and Marce's app still opens her closet.
+  - [x] Live, and Marce's app still opens her closet (Jose, 2026-12-01).
   - [ ] Silmara added it to her iPhone home screen with her own icon.
 - [ ] Phase next: to decide with Jose.

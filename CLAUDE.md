@@ -12,12 +12,15 @@ FILL for Jose), `docs/ARCHITECTURE.md` (map of files and how data moves),
 `DESIGN.md` (look). The rules shared by all of Jose's projects are in
 `.claude/rules/general.md`; where this file differs, this file wins.
 
-## Status (2026-11-30)
+## Status (2026-12-01)
 
-Live for Marce on GitHub Pages since 2026-11-20. Silmara's profile and the
-"Whose closet is this?" picker are built on the branch and wait for Jose's
-push (`SPEC.md`, "Two people, one app"). Her separate repo
-(`jvtomax99/Silmara-Closet-`) is no longer used.
+Live on GitHub Pages: Marce's page since 2026-11-20, Silmara's page
+(`silmara/`) and the "Whose closet is this?" picker since PR #15
+(2026-12-01); Marce's iPhone app still opens her closet (Jose, same
+day). Waiting on Jose: Silmara's home-screen icon shows her face
+(`SPEC.md`, "Two people, one app"). Send her the `silmara/` link, not the
+main one: a browser that ever opened Marce's app skips the picker. Her separate repo (`jvtomax99/Silmara-Closet-`) is no longer
+used.
 
 ## Rules for this repo
 
@@ -41,7 +44,8 @@ push (`SPEC.md`, "Two people, one app"). Her separate repo
   name and colors, because iPhone keeps the icon and name from the moment
   she adds the app and never changes them. Her files sit beside her page
   (`public/silmara/`), her colors in `:root[data-profile='silmara']` in
-  `src/index.css`. The picker (`src/lib/picker.ts`, `Picker.tsx`) asks only
+  `src/index.css`. Each person's link is listed in `README.md`; a new
+  person gets a row there when her page goes live. The picker (`src/lib/picker.ts`, `Picker.tsx`) asks only
   a new visitor at the main page, once; Marce's browser and any home-screen
   app never see it. **Marce's names never change** (database `closet`,
   backup `app: 'closet'`, `marcelas-closet:` keys, `closet-update-tried`),
