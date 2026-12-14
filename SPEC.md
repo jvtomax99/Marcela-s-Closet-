@@ -292,6 +292,33 @@ them, and a hidden look never comes back unless she restores it here.
 - Done when: a look Marce hides disappears from Looks and stays gone after
   a reload; restoring it in the Lookbook brings it back.
 
+### Ask your Claude: her closet for her own Claude (Marce's ask, Jose approved the PDF version 2026-12-14)
+Marce wanted her personal Claude, the one that knows her, to see her
+closet and save looks back. A live connector (a remote MCP server) was
+ruled out for now: Claude reaches a connector from Anthropic's cloud, so
+her closet would have to live on a server, against "no server". Instead,
+on Marce's Closet page, "Ask your Claude" has two buttons:
+- "Closet for Claude" saves one PDF (`closet-for-claude-<day>.pdf`):
+  rules for Claude (only these pieces, never buying, how to write a
+  look), then every piece with its photo (at most 640 px), a code like
+  `P-3F9A2B` made from its id, and its tags, then her saved looks with
+  their codes. On iPhone it opens the share sheet. She adds it to a
+  Claude Project of her own.
+- "Add a look from Claude": she pastes what Claude wrote; every code of
+  her own pieces counts, a "Name:" line names it, a code not in her
+  closet is shown and left out, and the look saves to her Lookbook.
+Compared: Acloset has a real MCP connector (reads the closet, saves
+outfits back) but needs an Acloset account; Whering can't export items
+at all; no AI link found for Indyx. Ours needs no account, keeps the
+closet on her phone until she sends the file, and uses her own Claude.
+- Done when: a closet of stand-in pieces exports to a PDF that Claude
+  reads in a Project, naming colors shown only in the photos; pasting
+  Claude's look saves it; a made-up code is refused.
+- Built 2026-12-14; the app side is checked in a browser. Not verified
+  yet: that Claude reads the photos in the PDF (Jose's 10-minute test).
+- Not in v1: a live connector, re-exporting by itself, Silmara's page,
+  Claude adding pieces, rating or hiding looks, Spanish words.
+
 ### Back up and restore
 At the bottom of the Closet page: "Back up closet" saves one `.json` file
 with every piece, photo and look; "Restore a backup" reads one back
@@ -453,6 +480,9 @@ Runway, music with ElevenLabs (`CREDITS.md`).
   the rules.
 - Syncing a closet between devices automatically (Back up and Restore do
   it by hand today).
+- A live Claude connector (remote MCP server) to her closet: it needs a
+  server copy of the closet (Marce asked, 2026-12-14; the PDF file came
+  first).
 
 ## Later
 

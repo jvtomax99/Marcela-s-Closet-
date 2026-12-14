@@ -80,13 +80,13 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
   intro plays; `intro.test.ts`, 4 tests), `music.ts` (the sound itself: the intro piece once, pause, stop, the guide's fade), `spotify.ts` (her Spotify playlist link: reading what she pastes, keeping it; `spotify.test.ts`, 4 tests), `update.ts` (spotting a new
   version; `update.test.ts`, 3 tests), `image.ts`
   (framing and shrinking photos: `cropPlan`, `preparePhoto`; `image.test.ts`, 5 tests), `photoColor.ts` (reads a photo's main color on the
-  phone; `photoColor.test.ts`, 4 tests), `id.ts`, `useRoute.ts` (the `#/` routing), `useToday.ts` (today's date, kept current past midnight), `onMe.ts` (matches her "On me" photos to looks by their base), `backupReminder.ts` (when a backup is due and the last-backup date; `backupReminder.test.ts`, 5 tests).
+  phone; `photoColor.test.ts`, 4 tests), `id.ts`, `useRoute.ts` (the `#/` routing), `useToday.ts` (today's date, kept current past midnight), `onMe.ts` (matches her "On me" photos to looks by their base), `backupReminder.ts` (when a backup is due and the last-backup date; `backupReminder.test.ts`, 5 tests), and for "Ask your Claude": `pieceCodes.ts` (a piece's `P-…` code from its id, and reading a pasted look; `pieceCodes.test.ts`, 5 tests), `pdf.ts` (a small PDF maker: Helvetica text, JPEG photos, lines; no library) and `claudeFile.ts` (the file's layout; both in `pdf.test.ts`, 6 tests). `image.ts` also has `photoAsJpeg`, a piece's photo shrunk for the file.
 - `src/components/`: building blocks: `OutfitCollage` (the moodboard), `TodaysLook` (the big card at the top of Looks, and `useTodaysPick`, which holds today's pick and "Another"),
   `LookCard`, `OnMeForm` (a photo of her: frame, tag pieces, verdict, or add a missing piece from the photo), `OnYou` (`OnYouButton`, the small "On you" print under a look or on a piece, and `OnMeViewer`, the photo full screen), `ItemForm` (with `PhotoFramer`, the full-screen "Frame it" crop and zoom, react-easy-crop), `ItemPhoto`, `PieceCard` (a piece in a grid,
   with its one-tap favorite heart; used by the Closet and the Lookbook's
   Pieces tab), `Sheet`, `Navigation`, `Chips`,
   `ColorPicker`, `StarRating`, `PageHeader`, `EmptyState`,
-  `BackupControls` (also `backUpCloset`, shared with the reminder), `BackupReminder` (the "No backup yet" note at the top of the Closet, and on Looks under Today's look), `Icon` (the sticker icons and five line icons), `WornToast` (logs a look as worn, with the
+  `BackupControls` (also `backUpCloset`, shared with the reminder, and `download`), `AskClaude` ("Ask your Claude" on Marce's Closet page: the "Closet for Claude" PDF and the "Add a look from Claude" sheet; shown when the profile's `askClaude` is on), `BackupReminder` (the "No backup yet" note at the top of the Closet, and on Looks under Today's look), `Icon` (the sticker icons and five line icons), `WornToast` (logs a look as worn, with the
   change-day and undo bar), `Intro` (the wardrobe intro screen), `MusicButton` (pause / play for the music during the intro), `MusicPlayer` (the record in the masthead with its "Your music" card: paste her Spotify link once, then "Listen on Spotify"), `TrackLabel` (a look's number on a round record label), `GuideButton` (the play button in the masthead, shown twice for phones and laptops, and `GuideSheet`, the one "How it works" sheet with the video and, when the person has more than one language, the switch (Marce: Español / English), rendered once by `Navigation`), `UpdateBar` (checks for a new
   version and reloads, or offers Update while a form is open).
 - `src/views/`: the three pages: `ClosetView`, `LooksView`,
@@ -108,8 +108,9 @@ for storage, Vitest for tests. No server code. About 2,900 lines in `src/`.
 
 ## How data moves
 
-Nothing leaves the device. There is no account, database server or
-analytics.
+Nothing leaves the device unless she sends it. There is no account, database server or
+analytics. The two files she can send herself: a backup, and the "Closet for
+Claude" PDF (pieces, photos, codes, saved looks), made on the phone.
 
 - **Whose closet**: each page reads its person once (`src/profiles/`).
   Marce's database is `closet`, Silmara's `silmara-closet`; each person's

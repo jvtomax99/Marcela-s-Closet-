@@ -104,3 +104,30 @@ export function photoUrl(key: string, photo: Blob): string {
   }
   return url
 }
+
+/**
+ * A piece's photo as a small JPEG for the "Closet for Claude" file: at most `maxEdge` pixels,
+ * on the photo fill color where it was see-through (a PDF photo has no transparency).
+ */
+export async function photoAsJpeg(photo: Blob, maxEdge = 640): Promise<{ bytes: Uint8Array; width: number; height: number }> {
+  const url = URL.createObjectURL(photo)
+  try {
+    const image = await loadImage(url)
+    const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight))
+    const width = Math.max(1, Math.round(image.naturalWidth * scale))
+    const height = Math.max(1, Math.round(image.naturalHeight * scale))
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('unreadable')
+    context.fillStyle = fillColor()
+    context.fillRect(0, 0, width, height)
+    context.drawImage(image, 0, 0, width, height)
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.75))
+    if (!blob) throw new Error('unreadable')
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), width, height }
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}

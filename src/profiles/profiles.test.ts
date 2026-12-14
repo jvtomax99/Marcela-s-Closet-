@@ -23,6 +23,11 @@ describe('profiles', () => {
     expect(b.updateTriedKey.startsWith(`${a.keyPrefix}:`)).toBe(false)
   })
 
+  it('shows "Ask your Claude" only on Marce\'s page, as she asked', () => {
+    expect(PROFILES.marce.askClaude).toBe(true)
+    expect(PROFILES.silmara.askClaude).toBe(false)
+  })
+
   it("reads whose page it is, and the main page is Marce's", () => {
     expect(profileFor('silmara').id).toBe('silmara')
     expect(profileFor(undefined).id).toBe('marce')

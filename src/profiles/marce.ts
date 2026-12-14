@@ -14,6 +14,8 @@ export const marce: Profile = {
     { text: 'Cali, capital mundial de la salsa.', source: 'Cali, Valle del Cauca' },
   ],
   guides: ['es', 'en'],
+  // Her own Claude sees her closet from a file she adds to it (Jose, 2026-12-14).
+  askClaude: true,
   root: './',
   storage: {
     database: 'closet',

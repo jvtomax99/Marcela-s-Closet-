@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { AskClaude } from '../components/AskClaude'
 import { BackupControls } from '../components/BackupControls'
 import { BackupReminder } from '../components/BackupReminder'
 import { EmptyState } from '../components/EmptyState'
@@ -9,6 +10,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Sheet } from '../components/Sheet'
 import { FORGOTTEN_DAYS, forgottenPieces, toDay } from '../engine'
 import { CATEGORY_PLURALS } from '../lib/labels'
+import { profile } from '../profiles'
 import { CATEGORIES, type Category, type ClothingItem, type OnMePhoto, type Outfit, type Wear } from '../types'
 
 interface ClosetViewProps {
@@ -118,6 +120,8 @@ export function ClosetView({ items, outfits, wears, onMe, onStyle }: ClosetViewP
           </div>
         </>
       )}
+
+      {profile.askClaude && items.length > 0 && <AskClaude items={items} outfits={outfits} />}
 
       <BackupControls />
 

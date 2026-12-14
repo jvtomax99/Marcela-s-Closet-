@@ -18,6 +18,8 @@ export const silmara: Profile = {
   ],
   // Her own guide (Jose, 2026-12-01): English, read by Dani, a Brazilian voice, in her look.
   guides: ['en'],
+  // Marce asked for it for herself only; Silmara's page leaves it out for now.
+  askClaude: false,
   root: '../',
   storage: {
     database: 'silmara-closet',
