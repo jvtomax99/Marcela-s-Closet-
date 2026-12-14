@@ -49,6 +49,13 @@ describe('the PDF maker', () => {
 })
 
 describe('the Closet for Claude file', () => {
+  it('keeps every word of a piece with long tags, however long', () => {
+    const tags = Array.from({ length: 30 }, (_, index) => `tag number ${index}`)
+    const pages = closetPages({ owner: 'Marce', date: 'x', pieces: [piece({ tags })], looks: [], images: [] })
+    const words = pages.flat().flatMap((mark) => (mark.kind === 'text' ? [mark.text] : [])).join(' ')
+    expect(words).toContain('tag number 29')
+  })
+
   it('lists what a piece is, its colors and her tags', () => {
     const lines = pieceLines(piece())
     expect(lines).toContain('Colors: burgundy')

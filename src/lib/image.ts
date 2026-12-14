@@ -111,12 +111,12 @@ export function photoUrl(key: string, photo: Blob): string {
  */
 export async function photoAsJpeg(photo: Blob, maxEdge = 640): Promise<{ bytes: Uint8Array; width: number; height: number }> {
   const url = URL.createObjectURL(photo)
+  const canvas = document.createElement('canvas')
   try {
     const image = await loadImage(url)
     const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight))
     const width = Math.max(1, Math.round(image.naturalWidth * scale))
     const height = Math.max(1, Math.round(image.naturalHeight * scale))
-    const canvas = document.createElement('canvas')
     canvas.width = width
     canvas.height = height
     const context = canvas.getContext('2d')
@@ -129,5 +129,9 @@ export async function photoAsJpeg(photo: Blob, maxEdge = 640): Promise<{ bytes: 
     return { bytes: new Uint8Array(await blob.arrayBuffer()), width, height }
   } finally {
     URL.revokeObjectURL(url)
+    // iPhone Safari caps the memory all canvases may hold: give this one's back before the next
+    // photo, or a closet of a few hundred pieces runs out partway.
+    canvas.width = 0
+    canvas.height = 0
   }
 }

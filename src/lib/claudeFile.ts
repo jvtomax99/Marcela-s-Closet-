@@ -93,33 +93,38 @@ export function closetPages(file: ClosetFile): PdfPage[] {
   for (const line of L.fileExample) paragraph(line, 10, { bold: true, indent: 16 })
 
   heading(L.filePieces)
-  file.pieces.forEach((piece, index) => {
-    const column = index % 2
-    if (column === 0) {
-      room(ROW)
-      y -= ROW
-    }
-    const x = MARGIN + column * (CELL_WIDTH + GAP)
-    const top = y + ROW - 8
-    if (piece.photo !== null) {
-      page.push({ kind: 'image', x, y: top - PHOTO_HEIGHT, width: PHOTO_WIDTH, height: PHOTO_HEIGHT, image: piece.photo })
-    } else {
-      page.push({ kind: 'text', x: x + 8, y: top - 20, size: 9, text: L.noPhoto, gray: true })
-    }
-    let lineY = top - 2
-    const floor = top - PHOTO_HEIGHT - 6
-    const write = (text: string, size: number, bold = false) => {
-      for (const line of wrapText(text, size, TEXT_WIDTH)) {
-        if (lineY - size * 1.3 < floor) return
-        lineY -= size * 1.3
-        page.push({ kind: 'text', x: x + TEXT_X, y: lineY, size, text: line, bold })
-      }
-    }
-    write(piece.code, 10.5, true)
-    write(piece.name, 10, true)
-    lineY -= 2
-    for (const line of pieceLines(piece)) write(line, 8.5)
+  // Every line of a piece's words is kept: a row grows past the photo when her tags run long.
+  const cells = file.pieces.map((piece) => {
+    const lines = [
+      ...wrapText(piece.code, 10.5, TEXT_WIDTH).map((text) => ({ text, size: 10.5, bold: true })),
+      ...wrapText(piece.name, 10, TEXT_WIDTH).map((text) => ({ text, size: 10, bold: true })),
+      ...pieceLines(piece).flatMap((line) => wrapText(line, 8.5, TEXT_WIDTH).map((text) => ({ text, size: 8.5, bold: false }))),
+    ]
+    const height = lines.reduce((sum, line) => sum + line.size * 1.3, 4)
+    return { piece, lines, height }
   })
+  for (let index = 0; index < cells.length; index += 2) {
+    const pair = cells.slice(index, index + 2)
+    const row = Math.max(PHOTO_HEIGHT, ...pair.map((cell) => cell.height)) + ROW - PHOTO_HEIGHT
+    room(row)
+    const top = y - 8
+    y -= row
+    pair.forEach(({ piece, lines }, column) => {
+      const x = MARGIN + column * (CELL_WIDTH + GAP)
+      if (piece.photo !== null) {
+        page.push({ kind: 'image', x, y: top - PHOTO_HEIGHT, width: PHOTO_WIDTH, height: PHOTO_HEIGHT, image: piece.photo })
+      } else {
+        page.push({ kind: 'text', x: x + 8, y: top - 20, size: 9, text: L.noPhoto, gray: true })
+      }
+      let lineY = top - 2
+      lines.forEach((line, at) => {
+        // A little air between the name and the details.
+        if (at > 0 && line.size === 8.5 && lines[at - 1].size !== 8.5) lineY -= 2
+        lineY -= line.size * 1.3
+        page.push({ kind: 'text', x: x + TEXT_X, y: lineY, size: line.size, text: line.text, bold: line.bold })
+      })
+    })
+  }
 
   heading(L.fileLooks)
   if (file.looks.length === 0) paragraph(L.fileNoLooks, 10, { gray: true })

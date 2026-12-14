@@ -1,8 +1,9 @@
 /**
  * Short codes for pieces, so her own Claude can name them in a chat and the app can find them
  * again ("Closet for Claude", Jose 2026-12-14). A code is made from the piece's id, so it is
- * never stored and stays the same in every file she exports: `P-` and the id's first six
- * letters. Two pieces whose ids start alike get longer codes, only those two.
+ * never stored: `P-` and the id's first six letters. Two pieces whose ids start alike get
+ * longer codes, only those two. So a new piece can lengthen an old piece's code; an old
+ * file's code then reads as "not in your closet", never as a different piece.
  */
 
 const SHORTEST = 6
@@ -43,7 +44,9 @@ export function readPastedLook(text: string, codes: Map<string, string>): Pasted
   const byCode = new Map([...codes].map(([id, code]) => [code, id]))
   const itemIds: string[] = []
   const unknown: string[] = []
-  for (const match of text.matchAll(/\bP-([0-9A-Z]{4,40})\b/gi)) {
+  // Any dash Claude or a phone might put in (a no-break hyphen, an en dash), and codes inside
+  // markdown such as __P-3F9A2B__: only a letter or digit right before or after breaks a code.
+  for (const match of text.matchAll(/(?:^|[^0-9A-Z])P[-\u2010-\u2014\u2212]([0-9A-Z]{4,40})(?![0-9A-Z])/gim)) {
     const code = PREFIX + match[1].toUpperCase()
     const id = byCode.get(code)
     if (id) {
@@ -52,7 +55,7 @@ export function readPastedLook(text: string, codes: Map<string, string>): Pasted
       unknown.push(code)
     }
   }
-  const named = /^[\s*_#>-]*(?:look\s+)?name\s*[:：]\s*(.+)$/im.exec(text)
+  const named = /^[\s*_#>-]*(?:look\s+)?name[\s*_]*[:：][\s*_]*(.+)$/im.exec(text)
   const name = named ? named[1].replace(/[*_`]+/g, '').trim().slice(0, 80) : ''
   return { itemIds, unknown, name }
 }

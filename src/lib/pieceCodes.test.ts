@@ -38,3 +38,16 @@ describe('a look pasted from Claude', () => {
     expect(readPastedLook('Wear the blue jeans with the white tee', codes)).toEqual({ itemIds: [], unknown: [], name: '' })
   })
 })
+
+describe('a look pasted from Claude, as Claude writes markdown', () => {
+  const codes = pieceCodes(ids)
+
+  it('reads codes in underlines, with a no-break hyphen, and a bold "Name" label', () => {
+    const text = '**Name**: Sunday brunch\n- __P-3F9A2B__\n- _P‑0C11D4_\n- `P-9E77A0`,P-FFFFFF'
+    expect(readPastedLook(text, codes)).toEqual({ itemIds: ids, unknown: ['P-FFFFFF'], name: 'Sunday brunch' })
+  })
+
+  it('never reads a piece out of a longer code or a word ending in P', () => {
+    expect(readPastedLook('XP-3F9A2B P-3F9A2BX', codes)).toEqual({ itemIds: [], unknown: ['P-3F9A2BX'], name: '' })
+  })
+})

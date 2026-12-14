@@ -302,8 +302,9 @@ on Marce's Closet page, "Ask your Claude" has two buttons:
   rules for Claude (only these pieces, never buying, how to write a
   look), then every piece with its photo (at most 640 px), a code like
   `P-3F9A2B` made from its id, and its tags, then her saved looks with
-  their codes. On iPhone it opens the share sheet. She adds it to a
-  Claude Project of her own.
+  their codes. Making the file and saving it are two taps ("Save or
+  share the file"), because iPhone opens the share sheet only right
+  after a tap. She adds it to a Claude Project of her own.
 - "Add a look from Claude": she pastes what Claude wrote; every code of
   her own pieces counts, a "Name:" line names it, a code not in her
   closet is shown and left out, and the look saves to her Lookbook.

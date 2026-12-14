@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { saveLook } from '../db'
 import { outfitSignature } from '../engine'
 import { closetPdf, shelfOrder, type FilePiece } from '../lib/claudeFile'
@@ -15,10 +15,11 @@ import { Sheet } from './Sheet'
 const FILE_DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 /** Her closet as one PDF for her own Claude: every piece with its photo and code, and her saved looks. */
-async function makeClosetFile(items: ClothingItem[], outfits: Outfit[]): Promise<File> {
+async function makeClosetFile(items: ClothingItem[], outfits: Outfit[]): Promise<{ file: File; missing: number }> {
   const codes = pieceCodes(items.map((item) => item.id))
   const images: PdfImage[] = []
   const pieces: FilePiece[] = []
+  let missing = 0
   // One photo at a time: a few hundred at once could run a phone out of memory.
   for (const item of shelfOrder(items)) {
     let photo: number | null = null
@@ -26,7 +27,8 @@ async function makeClosetFile(items: ClothingItem[], outfits: Outfit[]): Promise
       images.push(await photoAsJpeg(item.photo))
       photo = images.length - 1
     } catch {
-      // An unreadable photo still lists the piece, marked "No photo".
+      // An unreadable photo still lists the piece, marked "No photo"; she is told how many.
+      missing++
     }
     const { photo: _blob, ...words } = item
     pieces.push({ ...words, code: codes.get(item.id) ?? '', photo })
@@ -35,7 +37,7 @@ async function makeClosetFile(items: ClothingItem[], outfits: Outfit[]): Promise
   const bytes = closetPdf({ owner: OWNER_NAME, date: FILE_DATE.format(Date.now()), pieces, looks, images })
   const day = new Date().toISOString().slice(0, 10)
   const prefix = profile.storage.backupFilePrefix.replace(/-backup$/, '')
-  return new File([bytes as BlobPart], L.fileName(prefix, day), { type: 'application/pdf' })
+  return { file: new File([bytes as BlobPart], L.fileName(prefix, day), { type: 'application/pdf' }), missing }
 }
 
 interface AddLookProps {
@@ -143,28 +145,41 @@ export function AskClaude({ items, outfits }: AskClaudeProps) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [adding, setAdding] = useState(false)
+  /**
+   * The finished file, waiting for her to tap "Save or share". iPhone opens the share sheet
+   * only right after a tap, and making the file can take longer than that, so making and
+   * sharing are two taps. Kept until the closet changes, so a second try doesn't remake it.
+   */
+  const [ready, setReady] = useState<{ file: File; note: string } | null>(null)
   const close = useCallback(() => setAdding(false), [])
+
+  useEffect(() => setReady(null), [items, outfits])
+
+  const share = async (file: File) => {
+    try {
+      await navigator.share({ files: [file], title: L.makeFile })
+      setStatus(L.made)
+      setReady(null)
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') return
+      download(file)
+      setStatus(L.madeUnsure)
+    }
+  }
 
   const makeFile = async () => {
     setBusy(true)
+    setReady(null)
     setStatus(L.making)
     try {
-      const file = await makeClosetFile(items, outfits)
+      const { file, missing } = await makeClosetFile(items, outfits)
+      const note = missing > 0 ? ` ${L.missingPhotos(missing)}` : ''
       if (navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: L.makeFile })
-          setStatus(L.made)
-        } catch (error) {
-          if ((error as Error).name === 'AbortError') {
-            setStatus('')
-          } else {
-            download(file)
-            setStatus(L.madeUnsure)
-          }
-        }
+        setReady({ file, note })
+        setStatus('')
       } else {
         download(file)
-        setStatus(L.made)
+        setStatus(L.made + note)
       }
     } catch {
       setStatus(L.failed)
@@ -200,9 +215,24 @@ export function AskClaude({ items, outfits }: AskClaudeProps) {
         </button>
       </div>
       {status && (
-        <p role="status" className="mt-2 text-ink">
+        <p role="status" className="mt-2 max-w-md text-ink">
           {status}
         </p>
+      )}
+      {ready && (
+        <div className="mt-2">
+          <p role="status" className="max-w-md text-ink">
+            {L.ready}
+            {ready.note}
+          </p>
+          <button
+            type="button"
+            onClick={() => share(ready.file)}
+            className="key-ink mt-4 rounded-full px-6 py-3.5 text-eyebrow uppercase"
+          >
+            {L.share}
+          </button>
+        </div>
       )}
 
       <Sheet open={adding} onClose={close} title={L.sheetTitle}>
