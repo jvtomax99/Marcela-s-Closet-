@@ -5,7 +5,7 @@ import { BACKUP_LABELS } from '../lib/labels'
 
 const BACKUP_DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' })
 
-function download(file: File) {
+export function download(file: File) {
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url

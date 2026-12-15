@@ -57,6 +57,13 @@ used.
   stored must still open her existing closet (a new Dexie `version()` with
   an upgrade, never an edit to version 1) and still restore old backup
   files (`src/db/backup.ts`, backup `version: 1`).
+- **Ask your Claude** (Jose, 2026-12-14). Marce's own Claude sees her
+  closet through a PDF the app makes on her phone (`src/lib/claudeFile.ts`,
+  `pdf.ts`; no PDF library) and she adds to a Claude Project herself;
+  looks come back by pasting codes (`src/lib/pieceCodes.ts`). The app never
+  sends the file for her. Codes come from piece ids, so they're never
+  stored. Marce only (`askClaude` in her profile). A live connector would
+  need a server copy of her closet: ask Jose first.
 - **Her closet is per address.** Each web address, each browser, and on
   iPhone the home-screen app all keep separate closets. Moving the site to
   a new address, or changing the hosting, gives her an empty app there:
@@ -117,7 +124,7 @@ used.
 
 ## Commands
 
-- `npm install`, then `npm test` (134 tests), `npm run typecheck`,
+- `npm install`, then `npm test` (149 tests), `npm run typecheck`,
   `npm run build` (into `dist/`).
 - `npm run dev` for working, `npm run preview` (port 4173) to see the built
   app; offline support only runs in `preview`.

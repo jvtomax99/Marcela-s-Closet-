@@ -257,3 +257,63 @@ export const ON_ME_LABELS = {
   empty: 'Add photos of you wearing your looks and tag the pieces. Say if it fits you, and the suggestions learn what looks good on you.',
   intro: 'Tap a photo to change its pieces or its verdict.',
 } as const
+
+/**
+ * "Closet for Claude" (Jose, 2026-12-14): the file she adds to her own Claude, and the box that
+ * saves a look her Claude wrote. The file's words are written to Claude, in English.
+ */
+export const CLAUDE_LABELS = {
+  section: 'Ask your Claude',
+  sectionBody:
+    'Save your closet as a file for your own Claude, then ask it what to wear. When it writes a look you like, add it here.',
+  privacy: 'The file holds the photos of your pieces. It leaves this device only when you send it.',
+  makeFile: 'Closet for Claude',
+  making: 'Making the file…',
+  ready: 'Your file is ready.',
+  share: 'Save or share the file',
+  made: 'File saved. Add it to your Claude project.',
+  madeUnsure: 'If no file was saved, tap "Save or share the file" again.',
+  missingPhotos: (count: number) =>
+    `${count} ${count === 1 ? 'photo' : 'photos'} couldn't be read, so ${count === 1 ? 'that piece is' : 'those pieces are'} listed without a photo.`,
+  failed: "The file couldn't be made. Try again.",
+  addLook: 'Add a look from Claude',
+  sheetTitle: 'A look from Claude',
+  pasteLabel: 'Paste what Claude wrote',
+  pasteHint: 'The look with its piece codes, like P-1A2B3C. Everything else is ignored.',
+  nameLabel: 'Name',
+  namePlaceholder: 'Look from Claude',
+  found: (count: number) => `${count} ${count === 1 ? 'piece' : 'pieces'} from your closet`,
+  unknown: (codes: string) =>
+    `Not in your closet: ${codes}. Claude may have an older file, or made it up; those are left out.`,
+  needTwo: 'A look needs at least two of your pieces.',
+  already: 'This look is already in your lookbook.',
+  save: 'Save look',
+  saved: 'Saved to your lookbook.',
+  // In the file, for Claude.
+  fileTitle: (owner: string) => `${owner}'s closet`,
+  fileMade: (date: string, pieces: number, looks: number) =>
+    `Made by her Closet app on ${date} · ${pieces} ${pieces === 1 ? 'piece' : 'pieces'} · ${looks} saved ${looks === 1 ? 'look' : 'looks'}`,
+  forClaude: 'For Claude',
+  fileRules: (owner: string, date: string) => [
+    `This is ${owner}'s own closet: every piece she has added to her Closet app, with a photo of each. Look at the photos; they show more than the tags.`,
+    `Suggest outfits only from these pieces. Never suggest buying anything, and never add a piece that isn't in this file.`,
+    `Each piece has a code like P-1A2B3C. When she likes a look, write it on its own like the example below, so she can paste it into the app's "Add a look from Claude". Use the real codes from this file.`,
+    `This file is a snapshot from ${date}. If she mentions a piece that isn't here, she may have added it since: ask her to make a new file.`,
+  ],
+  fileExample: ['Name: Rainy Tuesday', 'P-1A2B3C, P-4D5E6F, P-7A8B9C'],
+  filePieces: 'Pieces',
+  fileLooks: 'Saved looks',
+  fileNoLooks: 'No saved looks yet.',
+  fieldColors: 'Colors',
+  fieldPattern: 'Pattern',
+  fieldFabric: 'Fabric',
+  fieldDressiness: (level: number, word: string) => `Dressiness ${level} of 5 (${word})`,
+  fieldSeasons: 'Seasons',
+  fieldOccasions: 'Occasions',
+  fieldTags: 'Tags',
+  any: 'any',
+  favorite: 'Favorite',
+  rated: (stars: number) => `rated ${stars} of 5`,
+  noPhoto: 'No photo',
+  fileName: (prefix: string, day: string) => `${prefix}-for-claude-${day}.pdf`,
+} as const

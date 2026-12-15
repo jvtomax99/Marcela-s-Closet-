@@ -24,6 +24,8 @@ export interface Profile {
    * playing first. Empty: no guide yet, and the play button hides.
    */
   guides: GuideLanguage[]
+  /** Shows "Ask your Claude" on the Closet page: the file for her own Claude (Marce, 2026-12-14). */
+  askClaude: boolean
   /** From her page to the app's main folder, where the offline helper lives. */
   root: string
   /**
